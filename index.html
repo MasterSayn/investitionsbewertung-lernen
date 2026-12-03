@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lernplattform B 440 — Investitionsbewertung</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="B 440 Lernen" />
+  <script src="./tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #1e3a5f;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --accent: #0f766e;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --chart-1: #1e3a5f;
+      --chart-2: #0f766e;
+      --chart-3: #b45309;
+      --chart-4: #3730a3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #0f172a;
+        --content: #1e293b;
+        --card: #162032;
+        --card-border: #334155;
+        --border: #334155;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #334155;
+        --secondary-foreground: #f1f5f9;
+        --accent: #14b8a6;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+        --chart-1: #3b82f6;
+        --chart-2: #14b8a6;
+        --chart-3: #f59e0b;
+        --chart-4: #818cf8;
+      }
+    }
+    :root[data-theme="dark"] {
+      --background: #0f172a;
+      --content: #1e293b;
+      --card: #162032;
+      --card-border: #334155;
+      --border: #334155;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #334155;
+      --secondary-foreground: #f1f5f9;
+      --accent: #14b8a6;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #14b8a6;
+      --chart-3: #f59e0b;
+      --chart-4: #818cf8;
+    }
+  </style>
+  <style>
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      line-height: 1.15;
+    }
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 3px 1px;
+    }
+    .frac .den {
+      padding: 1px 3px 0;
+    }
+    .math {
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      font-size: 0.96rem;
+    }
+    .tab-scroll::-webkit-scrollbar { height: 4px; }
+    .tab-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+    input[type="range"] {
+      accent-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 space-y-4 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="space-y-1.5 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">B 440</span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">Lernplattform Investitionsbewertung</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          1:1 abgestimmt auf deine 2-Seiten-Formelsammlung (Karten 01–13) — verstehen, erkennen, rechnen und testen.
+        </p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <a href="./pdfs/Formelsammlung_Investitionsbewertung_2_Seiten_FINAL.pdf" target="_blank" rel="noopener"
+            class="bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] rounded-lg px-2.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            📄 Formelsammlung (2 S. PDF)
+          </a>
+          <a href="./pdfs/Lernbegleiter_Investitionsbewertung_Skript.pdf" target="_blank" rel="noopener"
+            class="bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] rounded-lg px-2.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            📘 Begleitskript (16 S. PDF)
+          </a>
+          <button id="theme-toggle" type="button"
+            class="bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] rounded-lg px-2.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+            🌙 Dunkel
+          </button>
+        </div>
+      </div>
+      <div class="flex flex-col sm:items-end gap-1.5 shrink-0">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)]">Karten verstanden:</span>
+          <span id="hdr-progress-text" class="font-semibold tabular-nums">0 / 13</span>
+        </div>
+        <div class="w-full sm:w-44 h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+          <div id="hdr-progress-bar" class="h-full bg-[var(--success)] transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-scroll overflow-x-auto whitespace-nowrap flex gap-1.5 pb-1" aria-label="Lernbereiche">
+      <button data-tab="compass" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors">1. Prüfungs-Kompass</button>
+      <button data-tab="coach" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors">2. Karten-Coach (01–13)</button>
+      <button data-tab="cards" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors">3. Karteikarten (36)</button>
+      <button data-tab="arena" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors">4. Übungs-Arena</button>
+      <button data-tab="sim" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors">5. Formel-Spielplatz</button>
+    </nav>
+
+    <!-- Main Dynamic Panels -->
+    <main id="app-root" class="min-w-0">
+
+      <!-- ==================== TAB 1: COMPASS ==================== -->
+      <section id="tab-compass" class="tab-panel space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold">Welche Karte brauche ich in der Prüfung?</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Tippe ein Stichwort aus der Aufgabe ein oder wähle ein typisches Szenario.</p>
+            </div>
+            <input id="compass-search" type="search" placeholder="z. B. Darlehen, Preissteigerung, VoFi, U-Wert, K-W-R …"
+              class="w-full sm:w-72 px-3 py-1.5 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div id="compass-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="compass-result" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4"></div>
+
+        <!-- 5 Golden Rules strip -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h3 class="text-sm font-bold">Die 5 goldenen Grundregeln für alle Aufgaben</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-bold mb-1">1. Nachschüssig (31.12.)</div>
+              <p class="text-[var(--muted-foreground)]">t = 0 ist heute (−A<sub>0</sub>). Alle Raten in t = 1…T liegen am Jahresende.</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-bold mb-1">2. Nur Kausales</div>
+              <p class="text-[var(--muted-foreground)]">Nur Zahlungen erfassen, die wirklich durch diese Investition entstehen.</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-bold mb-1">3. Prozent → Dezimal</div>
+              <p class="text-[var(--muted-foreground)]">3,5 % immer als 0,035 eintippen (p % = p / 100).</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-bold mb-1">4. Zeitwert des Geldes</div>
+              <p class="text-[var(--muted-foreground)]">In die Zukunft: mal q<sup>t</sup>. Nach heute zurück: mal q<sup>−t</sup>.</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-bold mb-1">5. Einheiten-Check</div>
+              <p class="text-[var(--muted-foreground)]">Dämmung d<sub>i</sub> in m, P in kW (/1.000), Monatsgrundpreis × 12.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: KARTEN-COACH ==================== -->
+      <section id="tab-coach" class="tab-panel hidden space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-xs text-[var(--muted-foreground)] mb-2 font-medium">Wähle eine Karte (01–13):</div>
+          <div id="coach-nav" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div id="coach-detail" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4"></div>
+      </section>
+
+      <!-- ==================== TAB 3: FLASHCARDS ==================== -->
+      <section id="tab-cards" class="tab-panel hidden space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5" id="fc-filters"></div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="fc-only-open" type="checkbox" class="accent-[var(--primary)]" />
+              <span>Nur offene</span>
+            </label>
+            <button id="fc-shuffle" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 font-medium">Mischen</button>
+            <button id="fc-reset" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 font-medium">Zurücksetzen</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+          <div class="md:col-span-2 space-y-3">
+            <div id="fc-card-box" tabindex="0"
+              class="cursor-pointer select-none bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-6 min-h-[240px] flex flex-col justify-between transition-colors">
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                <span id="fc-cat-badge" class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold"></span>
+                <span id="fc-counter" class="tabular-nums font-semibold"></span>
+              </div>
+              <div id="fc-face" class="py-5 text-center space-y-3"></div>
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+                <span id="fc-hint-side">Klicken (oder Leertaste) zum Umdrehen</span>
+                <span id="fc-status-dot"></span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex gap-2">
+                <button id="fc-prev" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium">← Zurück</button>
+                <button id="fc-next" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium">Weiter →</button>
+              </div>
+              <div class="flex gap-2">
+                <button id="fc-mark-again" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs sm:text-sm font-semibold">Nochmal ↻</button>
+                <button id="fc-mark-known" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold">Sitzt! ✓</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs">
+            <h3 class="text-sm font-bold">Lernstand Karteikarten</h3>
+            <div class="flex justify-between">
+              <span class="text-[var(--muted-foreground)]">Gekonnt (aktueller Filter):</span>
+              <span id="fc-known-stat" class="font-bold tabular-nums">0 / 36</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div id="fc-known-bar" class="h-full bg-[var(--success)] transition-all duration-300" style="width:0%"></div>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Tipp: Lern erst alle Symbole und Konstanten (R<sub>si</sub>, ρ, c, q, r, b<sub>t</sub>), danach die Entscheidungsregeln und Prüfungsfallen.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: ÜBUNGS-ARENA ==================== -->
+      <section id="tab-arena" class="tab-panel hidden space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-2">
+            <button id="arena-mode-calc" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors">Rechen-Trainer (12 Generatoren)</button>
+            <button id="arena-mode-quiz" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors">Fallen- & Verständnis-Quiz (15 Fragen)</button>
+          </div>
+          <div id="arena-score-badge" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums"></div>
+        </div>
+
+        <!-- Rechen-Trainer -->
+        <div id="arena-calc-wrap" class="space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="text-xs text-[var(--muted-foreground)] mb-2 font-medium">Aufgabentyp wählen:</div>
+            <div id="calc-topic-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div id="calc-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4"></div>
+        </div>
+
+        <!-- Multiple-Choice Quiz -->
+        <div id="arena-quiz-wrap" class="hidden space-y-4">
+          <div id="quiz-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: FORMEL-SPIELPLATZ ==================== -->
+      <section id="tab-sim" class="tab-panel hidden space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap gap-2">
+          <button data-sim="kw" class="sim-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border">1. Kapitalwert, DYNRBF &amp; Amortisation</button>
+          <button data-sim="vm" class="sim-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border">2. Vermieter–Mieter (§ 559 / § 559a)</button>
+          <button data-sim="bp" class="sim-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border">3. Bauphysik &amp; Dämmungs-Rechner</button>
+        </div>
+
+        <!-- Sim 1: Kapitalwert -->
+        <div id="sim-kw" class="sim-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Investition A<sub>0</sub></span><strong id="s1-a0-v" class="tabular-nums"></strong></div>
+              <input id="s1-a0" type="range" min="10000" max="150000" step="1000" value="62000" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Einsparung Z<sub>1</sub>/a</span><strong id="s1-z1-v" class="tabular-nums"></strong></div>
+              <input id="s1-z1" type="range" min="1500" max="15000" step="100" value="6400" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Kalk.-Zins i</span><strong id="s1-i-v" class="tabular-nums"></strong></div>
+              <input id="s1-i" type="range" min="0" max="12" step="0.5" value="2.5" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Preisänd. j</span><strong id="s1-j-v" class="tabular-nums"></strong></div>
+              <input id="s1-j" type="range" min="-2" max="10" step="0.5" value="5" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Laufzeit T</span><strong id="s1-t-v" class="tabular-nums"></strong></div>
+              <input id="s1-t" type="range" min="3" max="30" step="1" value="20" class="w-full" />
+            </label>
+          </div>
+          <div id="s1-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+          <div class="space-y-1">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">Kumulierter Kapitalwert K<sub>t</sub> über die Laufzeit (Nulllinie = Amortisation)</div>
+            <div id="s1-svg-wrap" class="w-full overflow-x-auto"></div>
+          </div>
+        </div>
+
+        <!-- Sim 2: Vermieter-Mieter -->
+        <div id="sim-vm" class="sim-panel hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Sowieso A<sub>0,IN</sub> [€/m²]</span><strong id="s2-ain-v" class="tabular-nums"></strong></div>
+              <input id="s2-ain" type="range" min="0" max="180" step="5" value="90" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Dämmung A<sub>0,Dä</sub> [€/m²]</span><strong id="s2-ada-v" class="tabular-nums"></strong></div>
+              <input id="s2-ada" type="range" min="20" max="160" step="5" value="70" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Förderung E<sub>0,Fö</sub> [€/m²]</span><strong id="s2-efo-v" class="tabular-nums"></strong></div>
+              <input id="s2-efo" type="range" min="0" max="60" step="2" value="16" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Heizkostenersparnis ΔK<sub>E</sub></span><strong id="s2-ke-v" class="tabular-nums"></strong></div>
+              <input id="s2-ke" type="range" min="2" max="20" step="0.2" value="8.6" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Zins i</span><strong id="s2-i-v" class="tabular-nums"></strong></div>
+              <input id="s2-i" type="range" min="0.5" max="8" step="0.5" value="3" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Laufzeit T</span><strong id="s2-t-v" class="tabular-nums"></strong></div>
+              <input id="s2-t" type="range" min="10" max="30" step="1" value="20" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Umlagesatz m</span><strong id="s2-m-v" class="tabular-nums"></strong></div>
+              <input id="s2-m" type="range" min="4" max="12" step="0.5" value="8" class="w-full" />
+            </label>
+          </div>
+          <div id="s2-table-wrap" class="overflow-x-auto"></div>
+        </div>
+
+        <!-- Sim 3: Bauphysik -->
+        <div id="sim-bp" class="sim-panel hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Dämmdicke d<sub>Dä</sub> [cm]</span><strong id="s3-d-v" class="tabular-nums"></strong></div>
+              <input id="s3-d" type="range" min="4" max="30" step="2" value="12" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Wärmeleitf. λ</span><strong id="s3-lam-v" class="tabular-nums"></strong></div>
+              <input id="s3-lam" type="range" min="0.025" max="0.050" step="0.005" value="0.035" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>U<sub>Ist</sub> [W/(m²K)]</span><strong id="s3-uist-v" class="tabular-nums"></strong></div>
+              <input id="s3-uist" type="range" min="0.8" max="2.5" step="0.1" value="1.8" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Dämmfläche A<sub>Dä</sub> [m²]</span><strong id="s3-a-v" class="tabular-nums"></strong></div>
+              <input id="s3-a" type="range" min="50" max="1200" step="20" value="960" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Korrektur F<sub>xi</sub></span><strong id="s3-fxi-v" class="tabular-nums"></strong></div>
+              <input id="s3-fxi" type="range" min="0.5" max="1.0" step="0.05" value="0.8" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Gradtagszahl G<sub>t,NA</sub></span><strong id="s3-gt-v" class="tabular-nums"></strong></div>
+              <input id="s3-gt" type="range" min="2200" max="4200" step="50" value="2964" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Kesselnutzung η<sub>a,WE</sub></span><strong id="s3-eta-v" class="tabular-nums"></strong></div>
+              <input id="s3-eta" type="range" min="0.70" max="0.99" step="0.01" value="0.92" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>Energiepreis k<sub>E,A</sub></span><strong id="s3-ke-v" class="tabular-nums"></strong></div>
+              <input id="s3-ke" type="range" min="0.04" max="0.25" step="0.01" value="0.07" class="w-full" />
+            </label>
+          </div>
+          <div id="s3-metrics" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+<script>
+(() => {
+  // ---------- Helpers & Safe Storage ----------
+  const memStore = {};
+  function loadState(key, fallback) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return memStore[key] !== undefined ? memStore[key] : fallback;
+    }
+  }
+  function saveState(key, val) {
+    memStore[key] = val;
+    try { window.localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  }
+
+  const fNum = (v, d = 2) => {
+    if (!Number.isFinite(v)) return '—';
+    return v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+  };
+  const fEur = (v, d = 2) => fNum(v, d) + ' €';
+  const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+  const parseDe = (str) => {
+    if (!str) return NaN;
+    const cleaned = String(str).trim().replace(/\s+/g, '').replace(/€/g, '').replace(/%/g, '')
+      .replace(/\.(?=\d{3}(?:\D|$))/g, '').replace(',', '.');
+    return parseFloat(cleaned);
+  };
+
+  // ---------- Finance Math Core ----------
+  const RBF = (i, T) => i === 0 ? T : (1 - Math.pow(1 + i, -T)) / i;
+  const ANN = (i, T) => 1 / RBF(i, T);
+  const DYNRBF = (i, j, T) => {
+    const q = 1 + i, r = 1 + j;
+    if (Math.abs(i - j) < 1e-12) return T / q;
+    return (1 - Math.pow(r / q, T)) / (q - r);
+  };
+
+  // ---------- Category Styling (theme-token safe) ----------
+  const GROUPS = {
+    basis: { label: 'Basis & FiMa', color: 'var(--chart-1)' },
+    dyn:   { label: 'Dyn. Verfahren', color: 'var(--chart-2)' },
+    spez:  { label: 'VoFi / VM / KWR', color: 'var(--chart-4)' },
+    tech:  { label: 'NWA & Technik', color: 'var(--chart-3)' },
+    ref:   { label: 'Quick-Ref', color: 'var(--muted-foreground)' }
+  };
+
+  // ---------- CARDS 01–13 DATA ----------
+  const CARDS = [
+    {
+      id: '01', group: 'basis', title: 'Zahlungsreihe, Grundgrößen & Zinsen', ex: 'Ü-01 · Kap. 1/3',
+      idea: 'Jedes Projekt wird in Euro-Beträge pro Jahr übersetzt: heute (t = 0) Kaufpreis −A₀, dann in den Jahren 1 bis T immer Einzahlungen minus Auszahlungen.',
+      signals: ['Zahlungsreihe aufstellen', 'Restwert / Liquidationserlös L_T', 'Fahrzeug / Aktien / Depot / Steuer', 'Steigerung Vorjahr vs. Basisjahr', 'Realzins / Inflation / Mischzins'],
+      formulaHtml: `Z₀ = −A₀ [€] &nbsp;|&nbsp; Z<sub>t</sub> = E<sub>t</sub> − A<sub>t</sub> [€/a] &nbsp;|&nbsp; i<sub>real</sub> = ${frac('1 + i<sub>nom</sub>', '1 + i<sub>Infl</sub>')} − 1`,
+      rule: 'Einzel: K > 0 ⇒ ✓  |  Vergleich: max K (bei nur Auszahlungen: min |K|)',
+      steps: [
+        'Zeitpunkt t = 0: Kaufpreis negativ als −A₀ notieren.',
+        'Jahre t = 1…T−1: Laufende Einzahlungen minus Auszahlungen (bei Aktien zuerst Netto-Dividende nach Steuer, dann Depot abziehen).',
+        'Schlussjahr t = T: Restwert L_T = f_L · A₀ bzw. Aktien-Verkaufserlös E_T zusätzlich zu E_T zählen.',
+        'Bei Preissteigerung prüfen: „ggü. Vorjahr“ = P_{t−1}·(1+j_t), „ggü. Basisjahr“ = P₀·(1+j)^t.'
+      ],
+      symbols: [
+        { s: 'A₀', n: 'Anfangsauszahlung (t = 0)', u: '[€]', d: 'Kaufpreis oder Investitionskosten am Tag 0. Steht als −A₀ in Z₀.', ex: '5.000 € (Aktien) oder 62.166 € (OGD)' },
+        { s: 'Z_t', n: 'Zahlungssaldo im Jahr t', u: '[€/a]', d: 'Netto-Überschuss eines Jahres: Einzahlungen E_t minus Auszahlungen A_t.', ex: '+25 €/a laufend bei Aktien' },
+        { s: 'L_T', n: 'Restwert / Liquidationserlös', u: '[€]', d: 'Erlös am Projektende t = T, z. B. L_T = f_L · A₀ beim LKW-Verkauf.', ex: '0,20 · 400.000 € = 80.000 €' },
+        { s: 'F_steu', n: 'Dividenden-/Ertragssteuersatz', u: '[Dezimal]', d: 'Wird direkt von Brutto-Dividende abgezogen, BEVOR die Depotgebühr weggeht.', ex: '0,25 (25 %)' },
+        { s: 'i_real', n: 'Realzins (Kaufkraftzins)', u: '[Dezimal]', d: 'Bereinigt den Bankzins i_nom um die Inflation i_Infl.', ex: '(1,04/1,02)−1 = 1,96 %' },
+        { s: 'RZ', n: 'Risikozuschlag', u: '[Dezimal]', d: 'Aufschlag beim Mischzins für Projektrisiko.', ex: '+0,01 (1 %)' }
+      ],
+      example: {
+        title: 'Ü-01 Aktienkauf (A₀ = 5.000 €, T = 5 a)',
+        lines: [
+          '1. Brutto-Dividende E_Div = 100 €/a mit F_steu = 25 % → Netto = 100 · (1 − 0,25) = 75,00 €/a.',
+          '2. Abzgl. Depotgebühr K_Dep = 50 €/a → Z₁…Z₄ = 75 − 50 = +25,00 €/a.',
+          '3. Im Jahr t = 5 kommt Verkaufserlös E_T = 5.300 € hinzu → Z₅ = 25 + 5.300 = +5.325,00 €.'
+        ]
+      },
+      trap: 'Depotgebühr erst NACH Abzug der Dividendensteuer abziehen! Und bei LKW/Aktien im letzten Jahr t = T niemals L_T / E_T vergessen.'
+    },
+    {
+      id: '02', group: 'basis', title: 'Einzelzahlungen — Direkt umgestellt', ex: 'Ü-02 · Kap. 5.3',
+      idea: 'Ein einziger Betrag liegt auf dem Konto und wächst (Aufzinsen) oder wird von der Zukunft nach heute zurückgeholt (Abzinsen). Alle Formeln stehen schon fertig umgestellt auf der Karte.',
+      signals: ['Einmalige Anlage / Sparziel', 'Endguthaben C_T / Barwert C₀', 'Ab welchem Jahr über … €?', 'Zinseszins vs. einfacher Zins', 'Wechselnde Zinssätze i_t', 'Teilabhebung zwischendurch'],
+      formulaHtml: `C<sub>T</sub> = C₀ · q<sup>T</sup> &nbsp;|&nbsp; C₀ = C<sub>T</sub> · q<sup>−T</sup> &nbsp;|&nbsp; T = ${frac('ln(C<sub>T</sub>/C₀)', 'ln(1 + i)')}`,
+      rule: 'Zinsfaktor q = 1 + i | Bei Bedingung „streng >“ das Ergebnis T immer auf das nächste volle Jahr aufrunden.',
+      steps: [
+        'Prüfen, was gesucht ist: Endbetrag (C_T), heutiger Einsatz (C₀), Zinssatz (i) oder Laufzeit (T).',
+        'Bei wechselnden Zinsen i₁, i₂… einfach Klammern multiplizieren: (1+i₁)·(1+i₂)…(1+i_T).',
+        'Bei Abhebung im Jahr t₁: erst bis t₁ aufzinsen, dann −A_Abh (bzw. +A_Ein), Rest über Restzeit t₂ weiterverzinsen.'
+      ],
+      symbols: [
+        { s: 'q', n: 'Zinsfaktor', u: '[--]', d: '1 + i. Spart ständiges Umschreiben bei Potenzen.', ex: 'i = 4 % → q = 1,04' },
+        { s: 'b_t', n: 'Abzinsungsfaktor', u: '[--]', d: 'q⁻ᵗ = 1/(1+i)ᵗ. Macht künftiges Geld zu heutigem Geld.', ex: 'b₅(3 %) = 1,03⁻⁵ = 0,8626' },
+        { s: 'C₀, C_T', n: 'Anfangs- / Endkapital', u: '[€]', d: 'Einmaliger Betrag am Start (t=0) bzw. am Ende (t=T).', ex: '500.000 € → 608.326,45 €' },
+        { s: 'Z_einf, Z_ZZ', n: 'Einfacher Zins / Zinseszins', u: '[€]', d: 'Z_einf = C₀·i·T; Z_ZZ ist der Zusatzgewinn durch Zinsen auf Zinsen.', ex: 'Z_ZZ = 8.326,45 €' },
+        { s: 'A_Abh/Ein', n: 'Abhebung / Einzahlung', u: '[€]', d: 'Einmaliger Betrag mitten in der Laufzeit bei t₁.', ex: '−500 € nach Jahr 3' }
+      ],
+      example: {
+        title: 'Ü-02 FinMa 1: Abhebung (C₀ = 2.000 €, i = 2 %, nach 3 a −500 €, danach 6 a)',
+        lines: [
+          '1. Stand nach t₁ = 3 Jahren: C₃ = 2.000 · 1,02³ = 2.122,42 €.',
+          '2. Abhebung abziehen: C₃,R = 2.122,42 − 500,00 = 1.622,42 €.',
+          '3. Rest über t₂ = 6 Jahre weiterverzinsen: C₉ = 1.622,42 · 1,02⁶ = 1.827,10 €.'
+        ]
+      },
+      trap: 'Beim Berechnen von T = ln(C_T/C₀)/ln(1+i): kommt 35,0028 heraus und gefragt ist „ab wann MEHR als 4.000 €“, ist erst das 36. Jahr richtig!'
+    },
+    {
+      id: '03', group: 'basis', title: 'Renten, Darlehen & Barkauf vs. Kredit', ex: 'Ü-02 · Kap. 5.4',
+      idea: 'Fließt jedes Jahr derselbe Betrag Z (Miete, Rente, Bankrate), bündeln RBF/a/EWF/RVF die gesamte Reihe in einem Schritt. Auch der klassische Bankkredit und 0-%-Finanzierung laufen darüber.',
+      signals: ['Jährlich konstante Rente / Zahlung', 'Wohnrecht / ewige Rente', 'Annuitätendarlehen / Tilgungsplan', 'Restschuld nach k Jahren / letztes Jahr T', 'Barkauf vs. Finanzierung / 0 %-Raten'],
+      formulaHtml: `RBF(i,T) = ${frac('1 − q<sup>−T</sup>', 'i')} &nbsp;|&nbsp; a = ${frac('1', 'RBF')} &nbsp;|&nbsp; AN = A₀ · a`,
+      rule: 'Barkauf vs. Kredit: Wenn i_Fin < i_Anl, dann ΔB > 0 ⇒ Finanzierung (V2) besser als Barkauf (V1).',
+      steps: [
+        'Rente: B = Z·RBF (alles nach heute) | EW = Z·EWF (alles ans Ende) | T → ∞: B_∞ = Z/i.',
+        'Wohnrecht: Monatsmiete × 12 = M_Jahr → B_WR = M_Jahr·RBF → P_max = P_Imm − B_WR.',
+        'Darlehen: 1) AN = A₀·a, dann pro Jahr 2) Zins Z_t = R_{t−1}·i → 3) Tilgung T_t = AN−Z_t → 4) Restschuld R_t = R_{t−1}−T_t.',
+        'Barkauf vs. Kredit: Kreditrate mit i_Fin bilden, danach Barwert B(V2) mit eigenem Anlagezins i_Anl abzinsen!'
+      ],
+      symbols: [
+        { s: 'RBF', n: 'Rentenbarwertfaktor', u: '[a]', d: 'Sammelt T gleiche Jahresbeträge Z zu einem heutigen Wert B ein.', ex: 'RBF(2%, 5a) = 4,713460 a' },
+        { s: 'a', n: 'Annuitätsfaktor (1/RBF)', u: '[1/a]', d: 'Verteilt einen heutigen Betrag (z. B. Kredit A₀) in gleiche Jahresraten.', ex: 'a(3,5%, 20a) = 0,070361 a⁻¹' },
+        { s: 'EWF', n: 'Rentenendwertfaktor (REF)', u: '[a]', d: 'RBF · qᵀ. Summiert gleichbleibende Sparraten bis zum Projektende t = T.', ex: 'EWF(5%, 5a) = 5,525631 a' },
+        { s: 'RVF', n: 'Rentenverteilfaktor', u: '[1/a]', d: '1/EWF = a − i. Ermittelt jährliche Sparrate Z aus Endziel EW.', ex: 'Z = EW · RVF' },
+        { s: 'R_k', n: 'Restschuld nach k Jahren', u: '[€]', d: 'Sofort berechenbar als AN · RBF(i, T − k) ohne lange Tabelle.', ex: 'Jahr 20: T₂₀ = AN / (1+i)' }
+      ],
+      example: {
+        title: 'Ü-02 Barkauf vs. 1%-Kredit (A₀ = 250.000 €, i_Fin = 1 %, i_Anl = 2 %, T = 5 a)',
+        lines: [
+          '1. Barkauf heute: B(V1) = 250.000,00 €.',
+          '2. Kreditrate mit i_Fin = 1 %: a(1 %, 5 a) = 0,206040 → AN_Kred = 51.509,95 €/a.',
+          '3. Barwert bei Anlagezins i_Anl = 2 % (RBF = 4,713460 a): B(V2) = 51.509,95 · 4,713460 = 242.790,06 €.',
+          '4. Vorteil Kredit heute: ΔB = 250.000 − 242.790,06 = +7.209,94 € (Endwertvorteil ΔEW = +7.960,35 €).'
+        ]
+      },
+      trap: 'Beim Vergleich Barkauf vs. Kredit zwei Zinsen nicht verwechseln: Kredithöhe mit i_Fin, Abzinsung B(V2) mit i_Anl!'
+    },
+    {
+      id: '04', group: 'dyn', title: 'Preisdynamik — DYNRBF', ex: 'Ü-02 · 04 · 05 · 08',
+      idea: 'Wenn Zahlungen jedes Jahr um j % wachsen (z. B. Energiepreise +5 % p.a.), ersetzt DYNRBF den normalen RBF und holt alle steigenden Zahlungen in einem Schritt nach heute.',
+      signals: ['mit Preisänderung (mPÄ)', 'Energiepreise steigen um j % p.a.', 'DYNRBF / b_i', 'dynamisierte Annuität AN_dyn'],
+      formulaHtml: `DYNRBF = ${frac('1 − (r/q)<sup>T</sup>', 'q − r')} &nbsp;(i ≠ j) &nbsp;|&nbsp; ${frac('T', 'q')} &nbsp;(i = j)`,
+      rule: 'Steigt die Rate genau so stark wie der Zins (i = j), gilt DYNRBF = T / (1 + i). Ohne Preisänderung (j = 0) wird DYNRBF zu RBF.',
+      steps: [
+        'Zinsfaktor q = 1 + i und Preisänderungsfaktor r = 1 + j bestimmen.',
+        'Prüfen ob i ≠ j oder i = j (bei i = j nie Hauptformel nutzen, sonst Division durch Null!).',
+        'Prüfen, wann Wachstum startet: ab t=1 (Standard Energie: Z_t = Z₁ r^{t−1}) → B = Z₁·DYNRBF. Ab t=0 (Z₁ = Z₀ r) → B = Z₀·r·DYNRBF.'
+      ],
+      symbols: [
+        { s: 'DYNRBF', n: 'Preisdynamischer Barwertfaktor', u: '[a]', d: 'Multipliziert mit der Zahlung Z₁ ergibt den gesamten Barwert über T Jahre.', ex: 'i=2,5%, j=5%, T=20 → 24,76922 a' },
+        { s: 'q / r', n: 'Zins- / Preisänderungsfaktor', u: '[--]', d: 'q = 1 + i (bremst künftige Werte ab), r = 1 + j (lässt sie wachsen).', ex: 'q = 1,025, r = 1,050' },
+        { s: 'AN_dyn', n: 'Dynamisierte Annuität', u: '[€/a]', d: 'Rechnet eine jährlich steigende Reihe auf eine konstante Durchschnittsrate um.', ex: 'A₁ · DYNRBF · a(i,T)' }
+      ],
+      example: {
+        title: 'Ü-04 OGD mPÄ (Z₁ = 6.356,79 €/a, i = 2,5 %, j = 5,0 %, T = 20 a)',
+        lines: [
+          '1. q = 1,025, r = 1,050.',
+          '2. DYNRBF = (1 − (1,050/1,025)²⁰) / (1,025 − 1,050) = −0,619230 / (−0,025) = 24,769220 a.',
+          '3. Barwert B = 6.356,79 · 24,769220 = 157.452,63 € (bei j > i ist DYNRBF > T!).'
+        ]
+      },
+      trap: 'Im Zähler steht (r/q)ᵀ (Preis durch Zins), im Nenner aber (q − r) (Zins minus Preis)! Beides nicht umdrehen.'
+    },
+    {
+      id: '05', group: 'dyn', title: 'Kapitalwert (K), Endwert (EW) & Amortisation', ex: 'Ü-04 · Kap. 2/6',
+      idea: 'Der Kapitalwert K zeigt in heutigen Euros, wie viel Vermögen die Investition zusätzlich zur normalen Bankanlage zu i erwirtschaftet. Die Amortisationsdauer T_A sagt, nach wie vielen Jahren A₀ verzinst zurückgeflossen ist.',
+      signals: ['Kapitalwert K / Endwert EW', 'Tabelle kumulierter Barwert', 'oPÄ vs. mPÄ', 'Wann amortisiert sich die Maßnahme (T_A / t_dyn)?', 'Sonderfall i = 0 %'],
+      formulaHtml: `K = −A₀ + ∑ Z<sub>t</sub> q<sup>−t</sup> &nbsp;|&nbsp; EW = K · q<sup>T</sup> &nbsp;|&nbsp; t<sub>dyn</sub> = t* + ${frac('|K<sub>t*</sub>|', 'B<sub>t*+1</sub>')}`,
+      rule: 'K > 0 (EW > 0) ⇒ ✓ vorteilhaft | K = 0 ⇒ Indifferenz | K < 0 ⇒ × unwirtschaftlich | Alternativen: max K.',
+      steps: [
+        'Unregelmäßige Zahlungen: 5-Spalten-Tabelle aus Karte 05 ausfüllen (t, Z_t, b_t, B_t = Z_t·b_t, K_t = K_{t−1}+B_t).',
+        'Konstante/dynamische Einsparung: Direkt −ΔA₀ + ΔK_E·RBF (oPÄ) bzw. DYNRBF (mPÄ) rechnen.',
+        'Endwert EW = K·qᵀ (= EV_I − EV_U) und Annuität AN = K·a.',
+        'Amortisation T_A je Fall wählen (mPÄ i≠j, i=j, oPÄ j=0 oder Tabellen-Interpolation t_dyn).'
+      ],
+      symbols: [
+        { s: 'K', n: 'Kapitalwert (t = 0)', u: '[€]', d: 'Netto-Vermögenszuwachs heute gegenüber Bankanlage zu i.', ex: '+36.931,03 € (OGD oPÄ)' },
+        { s: 'EW', n: 'Endwert (t = T)', u: '[€]', d: 'Derselbe Vermögensvorteil aufgezinst auf das Laufzeitende t = T.', ex: 'K · (1 + i)ᵀ' },
+        { s: 'T_A / t_dyn', n: 'Dynamische Amortisationsdauer', u: '[a]', d: 'Zeitpunkt, ab dem K(t) ≥ 0 wird (inkl. Zins i!).', ex: '11,35 a (oPÄ) vs. 9,08 a (mPÄ)' },
+        { s: 'B_t, K_t', n: 'Perioden- / kum. Barwert', u: '[€]', d: 'In der Tabelle abgezinste Zahlung und laufende Zwischensumme.', ex: 'K₀ = −A₀' }
+      ],
+      example: {
+        title: 'Ü-04 OGD (A₀ = 62.166 €, ΔK_E = 6.356,79 €/a, i = 2,5 %, T = 20 a)',
+        lines: [
+          '1. oPÄ: RBF = 15,589162 a → K = −62.166 + 6.356,79 · 15,589162 = +36.931,03 €.',
+          '2. Dynamische Amortisation oPÄ: T_A = −ln(1 − 62.166·0,025/6.356,79) / ln(1,025) = 11,35 Jahre.',
+          '3. mPÄ (j = 5 %): DYNRBF = 24,76922 a → K = +95.286,73 €, T_A = 9,08 Jahre.'
+        ]
+      },
+      trap: 'Bei T_A (j = 0) prüfen, ob Z > A₀·i ist — sonst übersteigen die Zinsen den Rückfluss und die Anlage amortisiert sich nie! Bei K_(i=0) fällt jede Abzinsung weg: K = EW = ∑ Z_t.'
+    },
+    {
+      id: '06', group: 'dyn', title: 'Annuitätenverfahren — VDI 2067-1', ex: 'Ü-05 · Kap. 2.3/7',
+      idea: 'Alle einmaligen und laufenden Kosten (Kauf, Ersatz nach 15 Jahren, Restwert, Brennstoff, Wartung, Grundpreis) sowie Erträge (PV) werden in gleichmäßige Jahresbeträge [€/a] umgerechnet.',
+      signals: ['VDI 2067-1', 'wirtschaftlichster Wärmeerzeuger', 'Ersatzbeschaffung A_m / Restwert R_W', 'Grundpreis Monats-/Leistungspreis', 'Wärmepumpe β_a / Kessel η_a'],
+      formulaHtml: `AN = AN<sub>E</sub> − (AN<sub>K</sub> + AN<sub>V</sub> + AN<sub>B</sub> + AN<sub>S</sub>) &nbsp;|&nbsp; Q<sub>E</sub> = ${frac('Q<sub>WE,h</sub>', 'η<sub>a</sub> oder β<sub>a</sub>')}`,
+      rule: 'ΔAN > 0 ⇒ ✓ wirtschaftlich  |  Alternativenvergleich: max AN (sind alle AN < 0: kleinster Betrag min |AN| gewinnt!).',
+      steps: [
+        'AN_K: A₀ (plus Barwerte Ersatz A_m minus Barwert Restwert R_W) × Annuitätsfaktor a.',
+        'Anzahl Ersatzbeschaffungen n = abrunden((T−1)/T_N). Ist T ≤ T_N, ist n = 0.',
+        'AN_V: Q_WE,h durch η_a (Kessel) oder β_a (WP) teilen → × Arbeitspreis k_A.',
+        'AN_B: Wartung/Instandsetzung A₀·(f_W + f_IN) + Grundpreis K_G (12·Mon oder Q̇·k_G,kW).',
+        'Bei mPÄ: Jede Kostenart mit eigenem DYNRBF_x · a multiplizieren (K_G und AN_K bleiben oPÄ!).'
+      ],
+      symbols: [
+        { s: 'AN_K', n: 'Kapitalgebundene Auszahlungen', u: '[€/a]', d: 'Jährliche Belastung aus Kauf, Ersatzbeschaffung und Restwertabzug.', ex: '69.000 · 0,073582 = 5.077,14 €/a' },
+        { s: 'A_m / R_W', n: 'Ersatzbeschaffung / Restwert', u: '[€]', d: 'Barwerte künftiger Neukäufe (bei t = m·T_N) und des Restwerts bei T.', ex: 'abrunden((20−1)/15) = 1 Ersatz' },
+        { s: 'η_a / β_a', n: 'Jahresnutzungsgrad / -arbeitszahl', u: '[--]', d: 'Nutzen durch Aufwand; zur Berechnung von Q_E immer TEILEN!', ex: 'Gas η_a=0,99; WP β_a=2,70' },
+        { s: 'K_G', n: 'Jährlicher Grund-/Leistungspreis', u: '[€/a]', d: '12 × Monatspreis (Gas/Strom) oder Heizlast Q̇ × Leistungspreis (FW).', ex: '12 · 33,303 = 399,64 €/a' },
+        { s: 'AN_E', n: 'Erträge (z. B. PV)', u: '[€/a]', d: 'Einspeiseerlöse + Haushaltsstromersparnis. WP-Eigenstrom senkt direkt Q_E!', ex: '+621,12 €/a in Ü-05 EFH V3' }
+      ],
+      example: {
+        title: 'Ü-05 Wärmeerzeuger oPÄ (V1 Gas-BW vs. V2 WP, i = 4 %, T = 20 a)',
+        lines: [
+          '1. Q_WE,h = 243.512 kWh/a, a = 0,073582 a⁻¹.',
+          '2. V1 Gas: AN_K = 69.000·0,073582 = 5.077,14 €; AN_V = (243.512/0,99)·0,055 = 13.528,44 €;',
+          '   AN_B = 69.000·0,025 + 12·33,303 = 2.124,64 € → AN₁ = −20.730,22 €/a.',
+          '3. V2 WP: AN₂ = −28.446,27 €/a → V1 (Gas-BW) ist mit kleinstem Verlust am wirtschaftlichsten.'
+        ]
+      },
+      trap: 'Nie durch η_a multiplizieren, immer Q_E = Q_WE,h / η_a! Und beim Grundpreis K_G prüfen, ob €/Monat (×12) oder €/(kW·a) (× Q̇) gegeben ist.'
+    },
+    {
+      id: '07', group: 'dyn', title: 'Interner (i_I) & Mod. Zinsfuß (i_I-Mod)', ex: 'Ü-06 · Kap. 2.4',
+      idea: 'Der Interne Zinsfuß i_I ist die eingebaute Rendite eines Projekts (dort wo K = 0 wird). Da man Gewinne meist nur zum Marktzins i statt zum Traumzins i_I anlegen kann, gibt i_I-Mod die realistischere Rendite an.',
+      signals: ['Interner Zinsfuß i_I', 'Regula Falsi', 'Modifizierter Interner Zinsfuß / QIKV', 'Quadratische Gleichung T = 2', 'Vorzeichenwechsel (VZW)'],
+      formulaHtml: `K(i<sub>I</sub>) = 0 &nbsp;|&nbsp; i<sub>I-Mod</sub> = (1+i) · <sup>T</sup>√(1 + ${frac('K(i)', 'A₀')}) − 1`,
+      rule: '1 VZW: i_I ≥ i und i_I-Mod ≥ i ⇒ ✓  |  D < 0: keine reelle Lösung  |  >1 VZW oder Variantenvergleich ⇒ nur K oder VoFi nutzen!',
+      steps: [
+        'Bei konstantem Z: RBF(i_I, T) = A₀ / Z (oder per Tabelle ablesen).',
+        'Sonst Regula Falsi: Suche i₁ mit K(i₁) > 0 und größeres i₂ mit K(i₂) < 0 → Schnittformel i_neu.',
+        'Modifizierter Zinsfuß: Bekanntes K(i) und A₀ einfach in die Wurzelformel einsetzen.',
+        'Spezialfall T = 2: Z₀·q² + Z₁·q + Z₂ = 0 nach q = 1 + i_I lösen (Mitternachtsformel), dann i_I = q − 1.'
+      ],
+      symbols: [
+        { s: 'i_I', n: 'Interner Zinsfuß', u: '[% p.a.]', d: 'Verzinsung, bei der K genau Null ergibt. Unterstellt Wiederanlage zu i_I.', ex: '8,05 % (Ü-06 OGD)' },
+        { s: 'i_I-Mod', n: 'Modifizierter Interner Zinsfuß', u: '[% p.a.]', d: 'Realistische Rendite bei Wiederanlage der Rückflüsse zum Marktzins i.', ex: '4,92 % (Ü-06 OGD)' },
+        { s: 'VZW', n: 'Vorzeichenwechsel', u: '[Anzahl]', d: 'Wie oft das Vorzeichen in Z₀, Z₁…Z_T wechselt. Bei >1 VZW versagt i_I!', ex: '−, +, − = 2 VZW' },
+        { s: 'D', n: 'Diskriminante (bei T = 2)', u: '[€²]', d: 'Z₁² − 4·Z₀·Z₂. Ist D < 0, existiert kein reeller Interner Zinsfuß.', ex: 'Ü-06 Bsp 2: D = −16.400 < 0' }
+      ],
+      example: {
+        title: 'Ü-06 OGD (A₀ = 62.166 €, K(2,5 %) = +36.931,03 €, T = 20 a)',
+        lines: [
+          '1. Regula Falsi: K(6 %) = +10.745,88 €, K(10 %) = −8.047,06 € →',
+          '   i_neu = 0,06 − 10.745,88 · (0,10 − 0,06)/(−8.047,06 − 10.745,88) = 8,29 % (exakt: 8,05 %).',
+          '2. Mod. Zinsfuß: i_I-Mod = 1,025 · (1 + 36.931,03/62.166)^(1/20) − 1 = 4,92 %.'
+        ]
+      },
+      trap: 'Internen Zinsfuß NIEMALS zum Vergleich zweier Projekte nutzen (kleine Investitionen verzerren die Prozentzahl nach oben). Immer K oder VoFi nehmen!'
+    },
+    {
+      id: '08', group: 'spez', title: 'Vollständiger Finanzplan — VoFi', ex: 'Ü-07 · Kap. 2.5/4.8',
+      idea: 'Im VoFi führst du ein echtes Projekt-Bankkonto von t = 0 bis t = T: getrennte Kredit- und Habenzinsen, lineare Abschreibung AfA zur Steuerersparnis und das Vergleichskonto der Unterlassung (EV_U).',
+      signals: ['VoFi / Vollständiger Finanzplan', 'Steuer / AfA / EBT', 'Endvermögen EV_I und EV_U', 'Verkaufsgewinn / Restbuchwert RBW', 'Kontokorrent-VoFi (V1 max KK_T vs. V2 max E_Ent)'],
+      formulaHtml: `EBT = Z1 + Z2 − Z3 − Z4 − Z5 &nbsp;|&nbsp; Zuf = Z6 − Z7 + Z8 − Z9 + E<sub>Verk</sub> − St<sub>VG</sub> &nbsp;|&nbsp; EW = EV<sub>I</sub> − EV<sub>U</sub>`,
+      rule: 'EV_I > EV_U (EW > 0) ⇒ ✓ vorteilhaft | KK-VoFi V1: max KK_T | KK-VoFi V2 (bei KK_T = 0): max E_Ent.',
+      steps: [
+        'Start (t=0): Konto₀ = 0, Restschuld R₀ = A₀,FK, Darlehensrate AN_K = A₀,FK·a, AfA = A₀/T_AfA.',
+        'Jahresschleife Z1–Z11 abarbeiten (Kreditzins Z4 und Tilgung Z9 nur solange t ≤ T_Kred!).',
+        'Bei EBT < 0 entsteht eine negative Steuer Z7 (Erstattung erhöht in Z10 den Cashflow!).',
+        'Verkauf in t=T: steuerfrei (+E_Verk) oder steuerpflichtig (RBW_T = A₀ − T·AfA, VG = E_Verk − RBW_T, St_VG = VG·s).',
+        'Unterlassung: EV_U = A₀,EK · (1 + i_FA,U·(1 − s_Kap))ᵀ und Endwert EW = EV_I − EV_U bilden.'
+      ],
+      symbols: [
+        { s: 'AfA', n: 'Lineare Abschreibung', u: '[€/a]', d: 'A₀ / T_AfA. Mindert erst Steuer (Z5), fließt aber wieder zu (+AfA in Z8).', ex: '9 Mio / 50 a = 180.000 €/a' },
+        { s: 'EBT_t', n: 'Gewinn vor Steuer (Z6)', u: '[€/a]', d: 'Earnings Before Taxes: Z1+Z2−Z3−Z4−Z5. Grundlage für die Steuer.', ex: 'EBT < 0 ⇒ Steuererstattung' },
+        { s: 'EV_I / EV_U', n: 'Endvermögen Invest. / Unterl.', u: '[€]', d: 'Kontostand bei t = T mit Projekt (Konto_T) vs. reine EK-Bankanlage.', ex: 'EW = EV_I − EV_U' },
+        { s: 'RBW_T / VG', n: 'Restbuchwert / Veräußerungsgewinn', u: '[€]', d: 'RBW_T = A₀ − T·AfA. Steuer fällt nur auf VG = E_Verk − RBW_T an!', ex: '8,46 Mio € / +1,088 Mio €' },
+        { s: 'KK_t', n: 'Kontokorrentsaldo', u: '[€]', d: 'Negativ: mit i_Soll verzinst; positiv: mit i_Haben verzinst.', ex: 'KK₀ = −(A₀−EK−FK)' }
+      ],
+      example: {
+        title: 'Ü-07 Bürogebäude (A₀ = 9 Mio €, T = 3 a, AfA = 180 T€/a, s_Inv = 45 %)',
+        lines: [
+          '1. Unterlassung (5 % Zins, 25 % Kap.-Steuer): i_netto = 5 %·0,75 = 3,75 % → EV_U = 10.050.943,36 €.',
+          '2. Steuerpfl. Verkauf in t = 3 für 9.548.100 €: RBW₃ = 9.000.000 − 3·180.000 = 8.460.000 €.',
+          '3. Gewinn VG = 9.548.100 − 8.460.000 = 1.088.100 € → St_VG = 489.645 € (in Z10 abziehen).',
+          '4. EV_I,b = 10.783.128,78 € > EV_U → EW = +732.185,42 € > 0 ⇒ vorteilhaft!'
+        ]
+      },
+      trap: 'Veräußerungsgewinn VG auf RBW_T beziehen (nicht auf A₀!). Und in Z4/Z9 kontrollieren, ob der Kredit nach T_Kred bereits abbezahlt ist.'
+    },
+    {
+      id: '09', group: 'spez', title: 'Vermieter–Mieter — § 559 / § 559a BGB', ex: 'Ü-04 · 05 · Kap. 4.11',
+      idea: 'Der Vermieter bezahlt die Sanierung, der Mieter spart die Heizkosten. Darum muss man getrennt prüfen: Deckt die 8-%-Mietumlage E_Uml die Baukosten des Vermieters UND bleibt für den Mieter unterm Strich noch eine Ersparnis (Win-Win)?',
+      signals: ['Vermieter / Mieter / Mietobjekt', 'Modernisierungsumlage m = 8 %', 'Sowieso-/Instandhaltungskosten A₀,IN', '§ 559 / § 559a BGB / Fördermittel', 'V1, V2, V3 / Dilemma'],
+      formulaHtml: `E<sub>Uml</sub> = A<sub>0,uml</sub> · m &nbsp;|&nbsp; AN<sub>Verm</sub> = E<sub>Uml</sub> − A<sub>0,netto</sub> · a &nbsp;|&nbsp; AN<sub>Miet</sub> = ΔK<sub>E</sub> − E<sub>Uml</sub>`,
+      rule: 'Win-Win: K_Verm > 0 & K_Miet > 0 (bzw. beide AN > 0). Profitiert nur eine Seite ⇒ Investor-Nutzer-Dilemma!',
+      steps: [
+        'Gesamtkosten in Sowieso-Instandhaltung A₀,IN und Dämmung A₀,Dä aufteilen (A₀,ges = Summe).',
+        'Aus der Tabelle V1/V2/V3 die Werte für A₀,netto (Vermieter) und A₀,uml (Umlagebasis) wählen.',
+        'Jährliche Mieterhöhung E_Uml = A₀,uml · 0,08 berechnen.',
+        'Sicht Vermieter (AN_Verm) und Sicht Mieter (AN_Miet) getrennt auswerten.'
+      ],
+      symbols: [
+        { s: 'A₀,IN', n: 'Sowieso-/Instandhaltungskosten', u: '[€] / [€/m²]', d: 'Gerüst, Putz, Schiefer — rechtlich nicht über § 559 umlagefähig.', ex: '90 €/m² in Ü-05 AW' },
+        { s: 'A₀,Dä', n: 'Energierelevante Dämmkosten', u: '[€] / [€/m²]', d: 'Basis für die Umlage in V2 und (abzgl. Förderung) V3.', ex: '70 €/m² in Ü-05 AW' },
+        { s: 'E₀,Fö', n: 'Fördermittel (Zuschuss)', u: '[€] / [€/m²]', d: 'Wird in V3 (§ 559a) sowohl bei A₀,netto als auch bei A₀,uml abgezogen!', ex: '16 €/m² in Ü-05 AW' },
+        { s: 'm / E_Uml', n: 'Umlagesatz (8 %) / Umlage', u: '[%], [€/a]', d: 'Jährliche Kaltmieterhöhung, die der Mieter zahlt und der Vermieter erhält.', ex: '54 · 0,08 = 4,32 €/(m²a)' }
+      ],
+      example: {
+        title: 'Ü-05 Vermietung AW Variante V3 (§ 559a mF, i = 3 %, T = 20 a, a = 0,067216)',
+        lines: [
+          '1. A₀,netto = 160 − 16 = 144 €/m² → Kapitaldienst Vermieter AN_K = 144 · 0,067216 = 9,68 €/(m²a).',
+          '2. A₀,uml = 70 − 16 = 54 €/m² → Umlage E_Uml = 54 · 0,08 = 4,32 €/(m²a).',
+          '3. Vermieter: 4,32 − 9,68 = −5,36 €/(m²a); Mieter (ΔK_E = 8,61): 8,61 − 4,32 = +4,29 €/(m²a) → Dilemma.'
+        ]
+      },
+      trap: 'In V3 (§ 559a BGB) Fördermittel E₀,Fö zweimal abziehen: vom Aufwand des Vermieters UND von der Umlagebasis A₀,Dä!'
+    },
+    {
+      id: '10', group: 'spez', title: 'Kritische-Werte-Rechnung — Direkt umgestellt', ex: 'Ü-08 · Kap. 3.6',
+      idea: 'Ein Parameter ist unsicher. Du fragst: „Wie teuer darf die Investition höchstens werden / wie hoch darf der Zins höchstens sein, bis der Kapitalwert K gerade eben noch 0 ist?“ Alle direkten Lösungen stehen bereits fertig umgestellt auf der Karte.',
+      signals: ['Kritischer Wert', 'Wie teuer darf … maximal sein?', 'Ab welchem Energiepreis / Dividende?', 'Maximaler Zins i_krit / minimale Steigerung j_krit'],
+      formulaHtml: `A<sub>0,krit</sub> = ΔK<sub>E</sub>(1) · DYNRBF &nbsp;|&nbsp; k<sub>E,A,krit</sub> = ${frac('ΔK<sub>E,krit</sub>(1)', 'ΔQ<sub>E,h</sub>')}`,
+      rule: 'Wirtschaftlich (✓): Kosten/Zins ≤ kritischer Wert (A₀ ≤ A₀,krit, i ≤ i_krit)  |  Einsparung/Preis/j ≥ kritischer Wert.',
+      steps: [
+        'Prüfen, ob Preisänderung vorliegt: bei j = 0 einfach DYNRBF durch RBF ersetzen.',
+        'Für A₀,krit, ΔK_E,krit, k_krit, E_Div,krit oder E_T,krit direkt in die fertige Formel auf Karte 10 einsetzen.',
+        'Für i_krit oder j_krit: Zielwert DYNRBF_Soll = A₀ / ΔK_E(1) setzen und per Regula Falsi mit f(x₁) > 0, f(x₂) < 0 lösen.'
+      ],
+      symbols: [
+        { s: 'A₀,krit', n: 'Maximal zulässige Investition', u: '[€]', d: 'Kostet die Maßnahme mehr als A₀,krit, wird der Kapitalwert negativ.', ex: '157.452,73 € (OGD)' },
+        { s: 'a₀,krit', n: 'Kritische spez. Investition', u: '[€/m²]', d: 'A₀,krit geteilt durch Fläche A_Dä.', ex: '164,63 €/m² (OGD)' },
+        { s: 'k_E,A,krit', n: 'Mindestens nötiger Energiepreis', u: '[€/kWh]', d: 'Darunter amortisiert sich die Einsparung bis T nicht mehr zu Zins i.', ex: '0,0276 €/kWh (OGD)' },
+        { s: 'E_Div,krit', n: 'Kritische Brutto-Dividende', u: '[€/a]', d: 'Inklusive Rückrechnung der Depotgebühr K_Dep und Dividendensteuer.', ex: '191,32 €/a (Aktien)' }
+      ],
+      example: {
+        title: 'Ü-08 Aktienkauf K-W-R (A₀ = 5.000 €, E_T = 5.300 €, K_Dep = 50 €, F_steu = 25 %, i = 3 %, T = 5 a)',
+        lines: [
+          '1. RBF(3 %, 5 a) = 4,579707 a, b₅ = 1,03⁻⁵ = 0,862609.',
+          '2. Nötiger laufender Netto-Saldo: (5.000 − 5.300·0,862609)/4,579707 = 93,49 €/a.',
+          '3. Plus Depotgebühr → nötige Netto-Dividende: 93,49 + 50,00 = 143,49 €/a.',
+          '4. Brutto vor 25 % Steuer: E_Div,krit = 143,49 / (1 − 0,25) = 191,32 €/a.'
+        ]
+      },
+      trap: 'Bei E_Div,krit die Depotgebühr addieren, BEVOR du durch (1 − F_steu) teilst! Bei der Bewertung immer prüfen: liegt dein Ist-Wert auf der „guten“ Seite (≤ bei Kosten, ≥ bei Preisen)?'
+    },
+    {
+      id: '11', group: 'tech', title: 'Nutzwertanalyse — NWA', ex: 'Ü-09',
+      idea: 'Wenn sich nicht alle Ziele in Euro messen lassen (z. B. Kosten UND Mitarbeiterakzeptanz), rechnest du jedes Kriterium linear auf dieselbe Punkteskala (z. B. 0–5) um, gewichtest mit g_i und bildest die Gesamtnote N_j.',
+      signals: ['Nutzwertanalyse / Punkte e_ij', 'min-Ziel (Kosten) vs. max-Ziel (Akzeptanz)', 'Gewichtung g_i (Summe = 1)', 'Kippgewicht / kritisches Gewicht g₁,krit'],
+      formulaHtml: `N<sub>j</sub> = ∑ g<sub>i</sub> · e<sub>ij</sub> &nbsp;|&nbsp; g<sub>1,krit</sub> = ${frac('e<sub>2,2</sub> − e<sub>2,1</sub>', '(e<sub>1,1</sub> − e<sub>1,2</sub>) + (e<sub>2,2</sub> − e<sub>2,1</sub>)')}`,
+      rule: 'Variante mit höchstem Nutzwert max N_j gewinnt. Bei g₁ = g₁,krit herrscht Gleichstand (Rangfolge kippt).',
+      steps: [
+        'Pro Kriterium Punktzahl e_ij berechnen: min-Ziel (klein = gut) oder max-Ziel (groß = gut).',
+        'Werte in die NWA-Tabelle auf Karte 11 eintragen (V1 = Spalten mit e_{i,1}, V2 = Spalten mit e_{i,2}).',
+        'Pro Variante Gewicht × Punkte summieren → Gesamtpunkte N_j und Erfüllungsgrad N_{j,%} = N_j/e_max · 100 %.',
+        'Kritisches Gewicht g₁,krit für 2 Kriterien berechnen und Gleichstand N* prüfen.'
+      ],
+      symbols: [
+        { s: 'e_ij', n: 'Zielerfüllungsgrad (Punkte)', u: '[Pkt.]', d: 'Punktzahl von Variante j beim Kriterium i (z. B. zwischen 0 und 5).', ex: 'e₁,₂ = 3,33 Pkt.' },
+        { s: 'g_i', n: 'Gewichtungsfaktor', u: '[--]', d: 'Wichtigkeit eines Kriteriums. Alle Gewichte zusammen müssen 1 (100 %) ergeben!', ex: 'g₁ = g₂ = 0,50' },
+        { s: 'N_j', n: 'Gesamtnutzwert Variante j', u: '[Pkt.]', d: 'Gewichtete Punktesumme; höchster Wert gewinnt.', ex: 'N_V2 = 3,99 > N_V1 = 2,68' },
+        { s: 'g₁,krit', n: 'Kritisches Gewicht', u: '[--] / [%]', d: 'Kipppunkt der Gewichtung des 1. Kriteriums, ab dem die bessere Variante wechselt.', ex: '72,07 % in Ü-09' }
+      ],
+      example: {
+        title: 'Ü-09 NWA-Energie (Skala 0–5, g₁ = g₂ = 0,50)',
+        lines: [
+          '1. K1 Kosten (0 % Überschr. = 5, 30 % = 0): V1 (0 %) → e₁,₁ = 5,00; V2 (+10 %) → e₁,₂ = 5·(1−10/30) = 3,3333.',
+          '2. K2 Akzeptanz (0–100 %): V1 (7 %) → e₂,₁ = 0,35; V2 (93 %) → e₂,₂ = 4,65.',
+          '3. Nutzwerte: N_V1 = 0,5·5 + 0,5·0,35 = 2,68 Pkt.; N_V2 = 0,5·3,3333 + 0,5·4,65 = 3,99 Pkt. → V2!',
+          '4. Kippgewicht: g₁,krit = (4,65 − 0,35) / ((5,00 − 3,3333) + (4,65 − 0,35)) = 4,30 / 5,9667 = 72,07 %.'
+        ]
+      },
+      trap: 'Auf die genaue Reihenfolge bei g₁,krit achten: im Zähler (V2 − V1) von Kriterium 2, unten zuerst (V1 − V2) von Kriterium 1! Danach immer Probe N_V1(g₁,krit) = N_V2(g₁,krit).'
+    },
+    {
+      id: '12', group: 'tech', title: 'Bauphysik & Energietechnik — Schrittfolgen', ex: 'Ü-01 · 04 · 05 · 07 · 08',
+      idea: 'Karte 12 übersetzt bauphysikalische Daten (Schichtdicken, Strahlung, Luftwechsel) über feste Schritt-Pipelines in gesparte kWh und damit in Euro pro Jahr.',
+      signals: ['U-Wert / Dämmschichten / λ_i', 'Solarthermie / Warmwasserbedarf TWW', 'Wohnungslüftung / WRG / Luftwechsel n', 'Photovoltaik / Eigenverbrauch / Effizienz η, β, σ'],
+      formulaHtml: `U = ${frac('1', 'R<sub>T</sub>')} &nbsp;|&nbsp; ΔQ<sub>E,h</sub> = ${frac('(U<sub>Ist</sub>−U<sub>Soll</sub>)·A<sub>Dä</sub>·F<sub>xi</sub>·G<sub>t,NA</sub>·24', 'η<sub>a,WE</sub> · 1.000')} &nbsp;|&nbsp; Q<sub>nutz,m</sub> = min(Q<sub>theor,m</sub>; Q<sub>WWB</sub>)`,
+      rule: 'Zuerst alle Einheiten prüfen (d_i in Meter, P in kW, Tage pro Monat d_m), dann Schritt 1 → 2 → 3 abarbeiten.',
+      steps: [
+        'Dämmung: Schichten d_i[m]/λ_i aufsummieren + R_si + R_se → U = 1/R_T → ΔQ_E,h → ΔK_E(1) = ΔQ_E,h·k_E,A.',
+        'Solarthermie: η_a,Anl → Monatsstrahlung q_Sol,m → Ertrag Q_theor,m je Monat mit festem Bedarf Q_Nutz,WWB deckeln (min!) → Summe / η_WWB.',
+        'Wohnungslüftung: V_n = 0,80·V_e, n_Anl = n_FL − n_Inf → Δn = n_Anl·η_WRG → ΔH_V → ΔQ_E → ΔK_E, danach Lüfterstrom P [kW]·z·Δt abziehen!',
+        'PV: Q_Strom = A_Modul·q_Solar·η_PV; Anteil F_selbst spart k_El,s, Rest bringt k_El,e.'
+      ],
+      symbols: [
+        { s: 'R_si / R_se', n: 'Wärmeübergangswiderstände', u: '[m²K/W]', d: 'OGD: 0,10/0,04 | Außenwand: 0,13/0,04 | Kellerdecke: 0,17/0,04.', ex: 'Steht auf Karte 13!' },
+        { s: 'F_xi', n: 'Temperaturkorrekturfaktor', u: '[--]', d: '0,80 zur unbeheizten OGD/Dachraum; 1,00 zur Außenluft (AW).', ex: '0,80 in Ü-01/04/08' },
+        { s: 'G_t,NA', n: 'Gradtagszahl (ggf. Nachtabs.)', u: '[Kd/a]', d: 'Klimakennzahl des Standorts. Falls G_t,NA gegeben ist, immer diesen verwenden!', ex: '2.964 Kd/a in OGD' },
+        { s: 'Q_WWB', n: 'Monatl. Warmwasser-Nutzbedarf', u: '[kWh/M]', d: 'Mit Wasser ρ = 1.000 kg/m³ und c = 4,2 kJ/(kg·K), durch 3.600.', ex: '105,00 kWh/Mon (Ü-05)' },
+        { s: 'V_n', n: 'Netto-Gebäudevolumen', u: '[m³]', d: 'Immer 80 % des Bruttovolumens V_e (DIN 4108-6).', ex: '0,80 · 490,17 = 392,136 m³' }
+      ],
+      example: {
+        title: 'Ü-05 Wohnungslüftung WRG (V_e = 490,17 m³, n_FL = 0,70, n_Inf = 0,10, η_WRG = 80 %, P = 100 W)',
+        lines: [
+          '1. V_n = 0,80·490,17 = 392,136 m³; n_Anl = 0,70−0,10 = 0,60 h⁻¹; Δn = 0,60·0,80 = 0,48 h⁻¹.',
+          '2. ΔH_V = 0,34·0,48·392,136 = 64,00 W/K → ΔQ_h = 64·3.120·24/1.000 = 4.792,07 kWh/a.',
+          '3. Bei η_a,WE = 0,92, k_EG = 0,08: ΔK_E = (4.792,07/0,92)·0,08 = 416,70 €/a.',
+          '4. Lüfterstrom (P = 0,100 kW, 250 d, 12 h/d): 300 kWh/a → AN_V = 84,00 €/a → ΔAN = −119,10 €/a.'
+        ]
+      },
+      trap: 'Dämmstoffdicken d_i IMMER in Metern einsetzen (12 cm = 0,12 m), Ventilatorleistung P IMMER in kW (100 W = 0,100 kW)!'
+    },
+    {
+      id: '13', group: 'ref', title: 'Konstanten, Umrechnungen & Symbol-Index', ex: 'Quick-Ref',
+      idea: 'Karte 13 sammelt alle physikalischen Stoffwerte, Standard-Übergangswiderstände R_si/R_se, Monatstage d_m und alle Formel-Kürzel der gesamten Formelsammlung auf einen Blick.',
+      signals: ['Stoffwerte Wasser & Luft', 'R_si / R_se für OGD, AW, KD', 'Umrechnung kJ ↔ kWh, cm ↔ m, W ↔ kW', 'Monatstage Jan–Dez d_m'],
+      formulaHtml: `1 kWh = 3.600 kJ &nbsp;|&nbsp; ρ = 1.000 kg/m³ &nbsp;|&nbsp; c = 4,2 kJ/(kgK) &nbsp;|&nbsp; ρ<sub>L</sub>c<sub>p,L</sub> = 0,34 Wh/(m³K)`,
+      rule: 'Wenn ein Zahlenwert in der Aufgabenstellung nicht abgedruckt ist (z. B. Wasser, Luft, R_si, Monatstage), steht er in Karte 13!',
+      steps: [
+        'Bauphysik: OGD 0,10 / 0,04 | Außenwand 0,13 / 0,04 | Kellerdecke 0,17 / 0,04.',
+        'Umrechnungen: 1 kWh = 3.600 kJ, 1 kW = 1.000 W, 1 m = 100 cm = 1.000 mm.',
+        'Zeit: 1 Jahr = 12 Mon., 1 Tag = 24 h; Tage d_m: 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31.'
+      ],
+      symbols: [
+        { s: 'oPÄ / mPÄ', n: 'Ohne / mit Preisänderung', u: '--', d: 'oPÄ = konstante Preise (RBF), mPÄ = steigende Preise mit j (DYNRBF).', ex: 'Ü-04 oPÄ vs. mPÄ' },
+        { s: 'R_si / R_se', n: 'Wärmeübergang innen / außen', u: '[m²K/W]', d: 'OGD 0,10/0,04; AW 0,13/0,04; KD 0,17/0,04.', ex: 'Immer zu ∑R_i addieren!' },
+        { s: 'ρ · c', n: 'Wasser Dichte × Wärmekapazität', u: 'kJ/(m³K)', d: '1.000 · 4,2 = 4.200 (geteilt durch 3.600 für kWh).', ex: 'Solarthermie Q_WWB' },
+        { s: 'ρ_L c_p,L', n: 'Luftwärmekapazität je m³', u: '[Wh/(m³K)]', d: 'Konstante 0,34 für Wohnungslüftung WRG.', ex: 'ΔH_V = 0,34 · Δn · V_n' }
+      ],
+      example: {
+        title: 'Schnelltest: Welche R_si/R_se bei Dämmung?',
+        lines: [
+          '• Oberste Geschossdecke (Wärmestrom nach oben): R_si = 0,10, R_se = 0,04 m²K/W.',
+          '• Außenwand (Wärmestrom waagerecht): R_si = 0,13, R_se = 0,04 m²K/W.',
+          '• Kellerdecke (Wärmestrom nach unten): R_si = 0,17, R_se = 0,04 m²K/W.'
+        ]
+      },
+      trap: 'Auf die genaue Schreibweise von k_G achten: €/Mon × 12, aber €/(kW·a) × Q̇ (Heizlast [kW])!'
+    }
+  ];
+
+  // ---------- FLASHCARDS (36 cards across 5 categories) ----------
+  const FLASHCARDS = [
+    { id: 1, cat: 'Basis & FiMa (01–03)', q: 'Was bedeutet Z₀ = −A₀?', a: 'Anfangsauszahlung heute (t = 0): der negative Kaufpreis der Investition [€].', ex: 'Bei 50.000 € Kaufpreis: Z₀ = −50.000 €.' },
+    { id: 2, cat: 'Basis & FiMa (01–03)', q: 'Was meint „nachschüssig“ bei t = 1…T?', a: 'Alle Zahlungen eines Jahres fallen rechnerisch am 31.12. (Jahresende) an.', ex: 'Darum wird Z₁ immer mit b₁ = (1+i)⁻¹ abgezinst.' },
+    { id: 3, cat: 'Basis & FiMa (01–03)', q: 'Wie unterscheidest du Vorjahres- vs. Basisjahrsteigerung?', a: 'Vorjahr: P_t = P_{t−1}·(1+j_t). Basisjahr: P_t = P₀·(1+j)ᵗ.', ex: 'Macht beim Fahrzeugkauf (Ü-04) +260,9k € vs. +249,5k € Unterschied!' },
+    { id: 4, cat: 'Basis & FiMa (01–03)', q: 'Formel für Realzins i_real?', a: '(1 + i_nom) / (1 + i_Infl) − 1 (Überschlag: i_nom − i_Infl).', ex: '4 % Zins bei 2 % Inflation → 1,04/1,02 − 1 = 1,96 % real.' },
+    { id: 5, cat: 'Basis & FiMa (01–03)', q: 'Was ist b_t = (1 + i)⁻ᵗ?', a: 'Der Abzinsungsfaktor: holt eine künftige Zahlung aus Jahr t nach heute (t = 0).', ex: 'b₅(3 %) = 1,03⁻⁵ = 0,862609.' },
+    { id: 6, cat: 'Basis & FiMa (01–03)', q: 'Wie rechnest du bei streng „> Zielwert“ die Laufzeit T?', a: 'T = ln(C_T/C₀) / ln(1+i), dann immer auf das nächste volle Jahr AUFrunden!', ex: '35,0028 a → erst im 36. Jahr > 4.000 €.' },
+    { id: 7, cat: 'Basis & FiMa (01–03)', q: 'Was macht der RBF (Rentenbarwertfaktor)?', a: 'Er sammelt T konstante Jahreszahlungen Z zu einem heutigen Barwert B zusammen (B = Z · RBF).', ex: 'Einheit: [a] (Jahre).' },
+    { id: 8, cat: 'Basis & FiMa (01–03)', q: 'Was macht der Annuitätsfaktor a = 1 / RBF?', a: 'Er verteilt einen heutigen Betrag (z. B. Kredit A₀) in T gleich große Jahresraten (AN = A₀ · a).', ex: 'Einheit: [1/a].' },
+    { id: 9, cat: 'Basis & FiMa (01–03)', q: 'Wert einer ewigen Rente (T → ∞)?', a: 'B_∞ = Z / i.', ex: '2.400 €/a bei 4 % → 60.000 €.' },
+    { id: 10, cat: 'Basis & FiMa (01–03)', q: 'Wie geht die Darlehens-Schrittfolge jedes Jahr?', a: '1) AN = A₀·a → 2) Z_t = R_{t−1}·i → 3) T_t = AN − Z_t → 4) R_t = R_{t−1} − T_t.', ex: 'Im letzten Jahr T: T_T = AN / (1 + i).' },
+    { id: 11, cat: 'Basis & FiMa (01–03)', q: 'Barkauf vs. Kredit: Welchen Zins nutzt du wo?', a: 'Kreditrate AN mit Finanzierungszins i_Fin, danach Abzinsung B(V2) mit eigenem Anlagezins i_Anl!', ex: 'Wenn i_Fin < i_Anl → Finanzierung besser!' },
+
+    { id: 12, cat: 'Dynamik (04–07)', q: 'Wann brauchst du DYNRBF statt RBF?', a: 'Sobald eine jährliche Zahlung jedes Jahr konstant um j % wächst/sinkt (mPÄ).', ex: 'Energiepreise +5 % p.a.' },
+    { id: 13, cat: 'Dynamik (04–07)', q: 'Wie lautet DYNRBF im Sonderfall i = j?', a: 'T / (1 + i) = T / q.', ex: 'Bei i = j = 3 %, T = 10: 10 / 1,03 = 9,7087 a.' },
+    { id: 14, cat: 'Dynamik (04–07)', q: 'Wann nimmt man B = Z₁·DYNRBF und wann Z₀·r·DYNRBF?', a: 'Start ab t=1 (Z_t = Z₁ r^{t−1}) → Z₁·DYNRBF. Start ab t=0 (Z₁ = Z₀ r) → Z₀·r·DYNRBF.', ex: 'Bei Heizkostenersparnis ab Jahr 1 fast immer Z₁!' },
+    { id: 15, cat: 'Dynamik (04–07)', q: 'Wie rechnet man Kapitalwert K ↔ Endwert EW um?', a: 'EW = K · (1 + i)ᵀ und rückwärts K = EW · (1 + i)⁻ᵀ.', ex: 'Bei i = 0 % gilt K = EW = ∑ Z_t.' },
+    { id: 16, cat: 'Dynamik (04–07)', q: 'Entscheidungsregel bei reinem Auszahlungsvergleich (alle K < 0)?', a: 'Immer max K wählen — also die Variante mit dem kleinsten negativen Betrag (min |K|)!', ex: '−20.730 €/a schlägt −28.446 €/a.' },
+    { id: 17, cat: 'Dynamik (04–07)', q: 'Wie ermittelst du aus der K_t-Tabelle die Amortisation t_dyn?', a: 'Letztes negatives Jahr t* plus |K_{t*}| / B_{t*+1} (positiver Barwert des Folgejahres).', ex: 't* = 9, K₉ = −583 €, B₁₀ = 7.703 € → 9,08 a.' },
+    { id: 18, cat: 'Dynamik (04–07)', q: 'Wie rechnet man in VDI 2067-1 Nutzwärme Q_WE,h in Endenergie Q_E um?', a: 'Immer TEILEN: Q_E = Q_WE,h / η_a (Kessel) bzw. Q_WE,h / β_a (Wärmepumpe)!', ex: '243.512 / 0,99 = 245.972 kWh/a.' },
+    { id: 19, cat: 'Dynamik (04–07)', q: 'Wie berechnest du die Anzahl Ersatzbeschaffungen n in VDI 2067-1?', a: 'n = abrunden((T − 1) / T_N). Wenn T ≤ T_N, ist n = 0.', ex: 'T = 20, T_N = 15 → (19/15) = 1,26 → n = 1.' },
+    { id: 20, cat: 'Dynamik (04–07)', q: 'Was bleibt bei mPÄ in VDI 2067-1 trotzdem oPÄ?', a: 'Der Kapitaldienst AN_K und in den Übungen der Grundpreis K_G.', ex: 'Arbeitspreis und Wartung werden mit DYNRBF_x · a dynamisiert.' },
+    { id: 21, cat: 'Dynamik (04–07)', q: 'Warum darf man zwei Alternativen NICHT mit dem Internen Zinsfuß i_I vergleichen?', a: 'Weil eine kleine Investition riesige % haben kann, aber viel weniger € Vermögen (K) schafft.', ex: 'Beim Variantenvergleich oder >1 VZW immer K oder VoFi!' },
+    { id: 22, cat: 'Dynamik (04–07)', q: 'Unterschied zwischen i_I und i_I-Mod?', a: 'i_I unterstellt unrealistische Wiederanlage zum Traumzins i_I; i_I-Mod zum echten Kalkulationszins i.', ex: 'i_I-Mod = (1+i)·(1 + K/A₀)^(1/T) − 1.' },
+
+    { id: 23, cat: 'VoFi / VM / KWR (08–10)', q: 'Warum wird im VoFi die AfA erst abgezogen (Z5) und in Z8 wieder addiert?', a: 'Sie senkt als Buchwert den steuerlichen Gewinn EBT (spart Steuern), kostet aber kein echtes Geld auf dem Konto.', ex: 'Lineare AfA = A₀ / T_AfA.' },
+    { id: 24, cat: 'VoFi / VM / KWR (08–10)', q: 'Was passiert im VoFi bei negativem Gewinn vor Steuern (EBT < 0)?', a: 'Steuer_t = EBT_t · s wird negativ → in Z10 (−Steuer) wird daraus eine positive Steuererstattung!', ex: 'z. B. beim Wechselrichter-Ersatz in Jahr 11 (Ü-07 PV).' },
+    { id: 25, cat: 'VoFi / VM / KWR (08–10)', q: 'Wie berechnet man beim VoFi-Verkauf den steuerpflichtigen Veräußerungsgewinn VG?', a: 'Erst Restbuchwert RBW_T = A₀ − T·AfA, dann VG = E_Verk,T − RBW_T, Steuer = VG·s (erst in Z10!).', ex: 'Nicht mit A₀ rechnen, AfA wurde ja schon steuerlich genutzt!' },
+    { id: 26, cat: 'VoFi / VM / KWR (08–10)', q: 'Wie berechnet man im VoFi die Unterlassungsalternative EV_U?', a: 'Eigenkapital A₀,EK zum Nettozins i_FA,U·(1 − s_Kap) über T Jahre aufzinsen: A₀,EK·(1+i_netto)ᵀ.', ex: 'Ü-07 Bürogebäude: 9 Mio · 1,0375³.' },
+    { id: 27, cat: 'VoFi / VM / KWR (08–10)', q: 'Worin unterscheiden sich Kontokorrent-VoFi V1 und V2?', a: 'V1 maximiert das Endkonto KK_T (keine Entnahme). V2 entnimmt jährlich konstant E_Ent bis KK_T = 0.', ex: 'In Ü-07 kehrt sich zwischen V1 und V2 sogar die Rangfolge um!' },
+    { id: 28, cat: 'VoFi / VM / KWR (08–10)', q: 'Was ist der Unterschied zwischen V2 und V3 (§ 559a BGB) bei Vermieter–Mieter?', a: 'In V3 mindern Fördermittel E₀,Fö sowohl die Vermieter-Investition (A₀,ges−E₀,Fö) als auch die Umlagebasis (A₀,Dä−E₀,Fö).', ex: 'In V2 gibt es gar keine Förderung.' },
+    { id: 29, cat: 'VoFi / VM / KWR (08–10)', q: 'Welche Richtung gilt bei der Kritische-Werte-Rechnung für Wirtschaftlichkeit?', a: 'Kosten/Zinsen ≤ kritischer Wert (A₀ ≤ A₀,krit, i ≤ i_krit). Einsparung/Preise/j ≥ kritischer Wert.', ex: 'Kippunkt ist immer K = 0 bzw. AN = 0.' },
+    { id: 30, cat: 'VoFi / VM / KWR (08–10)', q: 'Wie stellst du K_Aktien = 0 nach der kritischen Brutto-Dividende E_Div,krit um?', a: 'Erst kritischen Netto-Überschuss bestimmen, K_Dep addieren, dann durch (1 − F_steu) teilen!', ex: 'Formel steht fertig auf Karte 10.' },
+
+    { id: 31, cat: 'NWA & Technik (11–12)', q: 'Was ist der Unterschied zwischen min-Ziel und max-Ziel in der NWA?', a: 'min-Ziel (Kosten): kleiner ist besser → x_best bekommt e_max. max-Ziel (Akzeptanz): größer ist besser → y_best bekommt e_max.', ex: 'Kurzform Kostenüberschreitung: e_max · (1 − u/u_max).' },
+    { id: 32, cat: 'NWA & Technik (11–12)', q: 'Was sind die Standard-Werte für R_si und R_se (Karte 13)?', a: 'OGD: 0,10 / 0,04 | Außenwand (AW): 0,13 / 0,04 | Kellerdecke (KD): 0,17 / 0,04 [m²K/W].', ex: 'U = 1 / (R_si + ∑d_i/λ_i + R_se).' },
+    { id: 33, cat: 'NWA & Technik (11–12)', q: 'Welche Konstanten brauchst du für Warmwasserbedarf Q_Nutz,WWB?', a: 'Wasser: ρ = 1.000 kg/m³, c = 4,2 kJ/(kg·K), und durch 3.600 teilen für kWh!', ex: '(1.000 · 4,2 · v_WW · N · Δt) / 3.600.' },
+    { id: 34, cat: 'NWA & Technik (11–12)', q: 'Warum steht bei Solarthermie Q_nutz,m = min(Q_theor,m; Q_Nutz,WWB)?', a: 'Sommerüberschüsse über den Monatsbedarf verfallen (kein Langzeitspeicher) → jeden Monat deckeln!', ex: 'Erst nach der Deckelung alle 12 Monate addieren.' },
+    { id: 35, cat: 'NWA & Technik (11–12)', q: 'Die 3 Fallen bei Wohnungslüftung (WRG)?', a: '1) V_n = 0,80·V_e; 2) n_Anl = n_FL − n_Inf (Infiltration abziehen); 3) ΔH_V mit 0,34; 4) Lüfter-P in kW (/1.000)!', ex: 'Lüfterstrom AN_V mindert die Gesamteinsparung.' },
+    { id: 36, cat: 'NWA & Technik (11–12)', q: 'Wie lauten die Effizienzkennzahlen für Kessel, Wärmepumpe und BHKW?', a: 'Kessel η_a = Q_Nutz/Q_BS | WP β_a = Q_Nutz/Q_Antr | BHKW-Stromkennzahl σ_a = Q_El/Q_th.', ex: 'Immer Nutzen geteilt durch Aufwand.' }
+  ];
+
+  // ---------- DYNAMIC EXERCISE GENERATORS (12 topics) ----------
+  const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+  const GENERATORS = [
+    {
+      id: 'g1', card: '02', label: '02 · Laufzeit T (Einzelzahlung)',
+      build() {
+        const C0 = pick([2000, 3500, 5000, 8000, 10000]);
+        const mult = pick([1.5, 2, 2.5, 3]);
+        const CT = C0 * mult;
+        const iPct = pick([2, 2.5, 3, 4, 5]);
+        const i = iPct / 100;
+        const T = Math.log(CT / C0) / Math.log(1 + i);
+        return {
+          prompt: `Ein Betrag von <strong>${fEur(C0, 0)}</strong> wird fest zu <strong>${fNum(iPct, 1)} % p.a.</strong> angelegt. Nach genau wie vielen Jahren T (ungedeckelt, auf 2 Nachkommastellen runden) erreicht das Guthaben <strong>${fEur(CT, 0)}</strong>?`,
+          unit: 'Jahre', ans: T,
+          tip: `Karte 02: T = ln(C_T / C₀) / ln(1 + i). (Falls gefragt wäre „streng > ${fEur(CT, 0)}“, danach auf das nächste volle Jahr aufrunden!)`,
+          sol: `T = ln(${CT} / ${C0}) / ln(1 + ${fNum(i, 3)}) = ${fNum(Math.log(CT / C0), 6)} / ${fNum(Math.log(1 + i), 6)} = <strong>${fNum(T, 2)} Jahre</strong> (streng überschritten ab vollem Jahr ${Math.ceil(T + 1e-9)}).`
+        };
+      }
+    },
+    {
+      id: 'g2', card: '03', label: '03 · Darlehensrate AN',
+      build() {
+        const A0 = pick([60000, 80000, 100000, 120000, 150000]);
+        const iPct = pick([2.5, 3, 3.5, 4, 4.5]);
+        const i = iPct / 100;
+        const T = pick([10, 15, 20]);
+        const a = ANN(i, T);
+        const AN = A0 * a;
+        return {
+          prompt: `Sie nehmen ein Annuitätendarlehen über <strong>${fEur(A0, 0)}</strong> bei <strong>${fNum(iPct, 1)} % p.a.</strong> Zins über <strong>${T} Jahre</strong> auf. Wie hoch ist die jährliche Bankrate AN?`,
+          unit: '€/a', ans: AN,
+          tip: `Karte 03 (Darlehen Schritt 1): Erst Annuitätsfaktor a = i / (1 − (1+i)⁻ᵀ), dann AN = A₀ · a.`,
+          sol: `a(${fNum(iPct, 1)} %, ${T} a) = ${fNum(a, 6)} a⁻¹ → AN = ${fEur(A0, 0)} · ${fNum(a, 6)} = <strong>${fEur(AN, 2)}/a</strong> (Zins im 1. Jahr wäre ${fEur(A0 * i, 2)}).`
+        };
+      }
+    },
+    {
+      id: 'g3', card: '03', label: '03 · Wohnrecht & max. Kaufpreis',
+      build() {
+        const PImm = pick([250000, 300000, 360000, 420000]);
+        const MMon = pick([600, 750, 850, 1000]);
+        const T = pick([8, 10, 11, 12, 15]);
+        const iPct = pick([2, 2.5, 3, 4]);
+        const i = iPct / 100;
+        const MJ = MMon * 12;
+        const rbf = RBF(i, T);
+        const BWR = MJ * rbf;
+        const Pmax = PImm - BWR;
+        return {
+          prompt: `Eine Immobilie ist frei <strong>${fEur(PImm, 0)}</strong> wert, belastet durch ein Wohnrecht (Marktmiete <strong>${fEur(MMon, 0)}/Monat</strong>, Restdauer <strong>${T} Jahre</strong>). Wie hoch ist bei <strong>${fNum(iPct, 1)} %</strong> Kalkulationszins der maximal faire Kaufpreis P<sub>max</sub>?`,
+          unit: '€', ans: Pmax,
+          tip: `Karte 03: Erst Monatsmiete × 12 → M_Jahr, dann B_WR = M_Jahr · RBF(i,T), dann P_max = P_Imm − B_WR.`,
+          sol: `M_Jahr = 12 · ${MMon} = ${fEur(MJ, 0)}/a; RBF = ${fNum(rbf, 6)} a → Wohnrechtswert B_WR = ${fEur(BWR, 2)} → P_max = ${fEur(PImm, 0)} − ${fEur(BWR, 2)} = <strong>${fEur(Pmax, 2)}</strong>.`
+        };
+      }
+    },
+    {
+      id: 'g4', card: '04', label: '04 · Preisdynamischer Barwert (DYNRBF)',
+      build() {
+        const Z1 = pick([4000, 5500, 6500, 8200]);
+        const iPct = pick([2, 2.5, 3, 4]);
+        const jPct = pick([2, 3, 4, 5, 6]);
+        const T = pick([10, 15, 20]);
+        const i = iPct / 100, j = jPct / 100;
+        const dyn = DYNRBF(i, j, T);
+        const B = Z1 * dyn;
+        return {
+          prompt: `Eine Dämmung spart im 1. Jahr <strong>${fEur(Z1, 0)}/a</strong> ein. Die Energiepreise steigen um <strong>j = ${fNum(jPct, 1)} % p.a.</strong> bei <strong>i = ${fNum(iPct, 1)} %</strong> Zins über <strong>T = ${T} Jahre</strong>. Wie hoch ist der Barwert B aller Einsparungen?`,
+          unit: '€', ans: B,
+          tip: Math.abs(i - j) < 1e-9 ? `Achtung Sonderfall i = j auf Karte 04! DYNRBF = T / (1 + i), dann B = Z₁ · DYNRBF.` : `Karte 04: q = 1+i, r = 1+j, DYNRBF = (1 − (r/q)ᵀ)/(q − r), dann B = Z₁ · DYNRBF.`,
+          sol: `${Math.abs(i - j) < 1e-9 ? `Sonderfall i = j: DYNRBF = ${T} / ${fNum(1 + i, 3)} = ${fNum(dyn, 6)} a` : `DYNRBF = (1−(${fNum(1 + j, 3)}/${fNum(1 + i, 3)})^${T})/(${fNum(1 + i, 3)}−${fNum(1 + j, 3)}) = ${fNum(dyn, 6)} a`} → B = ${Z1} · ${fNum(dyn, 6)} = <strong>${fEur(B, 2)}</strong>.`
+        };
+      }
+    },
+    {
+      id: 'g5', card: '05', label: '05 · Kapitalwert K (oPÄ)',
+      build() {
+        const A0 = pick([40000, 50000, 62000, 75000]);
+        const Z = pick([5200, 6400, 7800, 9200]);
+        const iPct = pick([2.5, 3, 4, 5]);
+        const T = pick([15, 20]);
+        const i = iPct / 100;
+        const rbf = RBF(i, T);
+        const K = -A0 + Z * rbf;
+        return {
+          prompt: `Investition A₀ = <strong>${fEur(A0, 0)}</strong> erzielt ohne Preisänderung konstant <strong>${fEur(Z, 0)}/a</strong> Überschuss über <strong>T = ${T} Jahre</strong> bei <strong>i = ${fNum(iPct, 1)} %</strong>. Berechnen Sie den Kapitalwert K.`,
+          unit: '€', ans: K,
+          tip: `Karte 05 (Schritt 2): K = −A₀ + Z · RBF(i, T).`,
+          sol: `RBF(${fNum(iPct, 1)} %, ${T} a) = ${fNum(rbf, 6)} a → K = −${A0} + ${Z} · ${fNum(rbf, 6)} = <strong>${fEur(K, 2)}</strong> (${K > 0 ? 'vorteilhaft ✓' : 'unwirtschaftlich ×'}).`
+        };
+      }
+    },
+    {
+      id: 'g6', card: '06', label: '06 · VDI 2067-1 Gesamtannuität AN',
+      build() {
+        const A0 = pick([14000, 18000, 22000]);
+        const Qwe = pick([15000, 20000, 25000]);
+        const eta = pick([0.92, 0.96, 0.98]);
+        const kA = pick([0.07, 0.08, 0.09]);
+        const fIH = pick([0.02, 0.025, 0.03]);
+        const kGMon = pick([15, 20, 25]);
+        const i = pick([0.03, 0.04]);
+        const T = 20;
+        const a = ANN(i, T);
+        const ANK = A0 * a;
+        const QE = Qwe / eta;
+        const ANV = QE * kA;
+        const ANB = A0 * fIH + kGMon * 12;
+        const AN = -(ANK + ANV + ANB);
+        return {
+          prompt: `Kessel: A₀ = <strong>${fEur(A0, 0)}</strong>, Nutzwärme Q<sub>WE,h</sub> = <strong>${fNum(Qwe, 0)} kWh/a</strong>, η<sub>a</sub> = <strong>${fNum(eta, 2)}</strong>, Arbeitspreis <strong>${fNum(kA, 2)} €/kWh</strong>, Wartung/IH <strong>${fNum(fIH * 100, 1)} %</strong>, Grundpreis <strong>${kGMon} €/Mon</strong> (i = ${fNum(i * 100, 0)} %, T = 20 a, oPÄ, keine Erträge). Wie hoch ist die Gesamtannuität AN (negativ)?`,
+          unit: '€/a', ans: AN,
+          tip: `Karte 06: AN = −(AN_K + AN_V + AN_B). Nicht vergessen: Q_E = Q_WE,h / η_a und Grundpreis × 12!`,
+          sol: `a = ${fNum(a, 6)} → AN_K = ${fEur(ANK, 2)}; Q_E = ${fNum(QE, 2)} kWh/a → AN_V = ${fEur(ANV, 2)}; AN_B = ${fEur(A0 * fIH, 2)} + ${kGMon * 12} = ${fEur(ANB, 2)} → AN = <strong>${fEur(AN, 2)}/a</strong>.`
+        };
+      }
+    },
+    {
+      id: 'g7', card: '07', label: '07 · Modifizierter Interner Zinsfuß i_I-Mod',
+      build() {
+        const A0 = pick([40000, 50000, 62166, 80000]);
+        const K = pick([12000, 22000, 36931, 45000]);
+        const iPct = pick([2.5, 3, 4, 5, 6]);
+        const T = pick([5, 10, 15, 20]);
+        const i = iPct / 100;
+        const imod = ((1 + i) * Math.pow(1 + K / A0, 1 / T) - 1) * 100;
+        return {
+          prompt: `Für ein Projekt mit A₀ = <strong>${fEur(A0, 0)}</strong>, Laufzeit <strong>T = ${T} Jahre</strong> und Kalkulationszins <strong>i = ${fNum(iPct, 1)} %</strong> wurde bereits ein Kapitalwert von <strong>K(i) = +${fEur(K, 0)}</strong> ermittelt. Berechnen Sie i<sub>I-Mod</sub> in Prozent!`,
+          unit: '%', ans: imod,
+          tip: `Karte 07 (Schritt 3): i_I-Mod = (1 + i) · ᵀ√(1 + K(i)/A₀) − 1, danach mal 100 für %.`,
+          sol: `i_I-Mod = ${fNum(1 + i, 3)} · (1 + ${K}/${A0})^(1/${T}) − 1 = <strong>${fNum(imod, 2)} %</strong>.`
+        };
+      }
+    },
+    {
+      id: 'g8', card: '08', label: '08 · VoFi: Unterlassung EV_U',
+      build() {
+        const EK = pick([28000, 50000, 100000, 9000000]);
+        const iU = pick([2, 3, 4, 5]);
+        const sKap = pick([25, 30]);
+        const T = pick([3, 5, 10, 20]);
+        const inet = (iU / 100) * (1 - sKap / 100);
+        const EVU = EK * Math.pow(1 + inet, T);
+        return {
+          prompt: `In der VoFi-Unterlassungsalternative wird Eigenkapital A<sub>0,EK</sub> = <strong>${fEur(EK, 0)}</strong> über <strong>T = ${T} Jahre</strong> zu <strong>i<sub>FA,U</sub> = ${iU} %</strong> angelegt (Abgeltungssteuer s<sub>Kap</sub> = <strong>${sKap} %</strong>). Wie hoch ist das Endvermögen EV<sub>U</sub>?`,
+          unit: '€', ans: EVU,
+          tip: `Karte 08 (Unterlassung Schritt 2): Erst Nettozins i_netto = i_FA,U · (1 − s_Kap), dann EV_U = A₀,EK · (1 + i_netto)ᵀ.`,
+          sol: `i_netto = ${iU} % · (1 − ${sKap / 100}) = ${fNum(inet * 100, 2)} % → EV_U = ${fEur(EK, 0)} · (1 + ${fNum(inet, 4)})^${T} = <strong>${fEur(EVU, 2)}</strong>.`
+        };
+      }
+    },
+    {
+      id: 'g9', card: '09', label: '09 · Vermieter–Mieter § 559a (V3)',
+      build() {
+        const AIN = pick([60, 80, 90]);
+        const ADa = pick([50, 70, 90]);
+        const EFo = pick([10, 16, 20]);
+        const i = pick([0.025, 0.03, 0.035]);
+        const T = 20;
+        const a = ANN(i, T);
+        const Ages = AIN + ADa;
+        const Anetto = Ages - EFo;
+        const Auml = ADa - EFo;
+        const EUml = Auml * 0.08;
+        const ANV = EUml - Anetto * a;
+        return {
+          prompt: `Sanierung je m²: A<sub>0,IN</sub> = ${AIN} €/m², A<sub>0,Dä</sub> = ${ADa} €/m², Förderung E<sub>0,Fö</sub> = ${EFo} €/m² (i = ${fNum(i * 100, 1)} %, T = 20 a, m = 8 %). Wie hoch ist die Vermieter-Annuität AN<sub>Verm</sub> in <strong>Variante V3 (§ 559a mF)</strong>?`,
+          unit: '€/(m²a)', ans: ANV,
+          tip: `Karte 09 (V3-Zeile in Tabelle): A₀,netto = A₀,ges − E₀,Fö und A₀,uml = A₀,Dä − E₀,Fö! Dann AN_Verm = E_Uml − A₀,netto · a.`,
+          sol: `A₀,netto = ${Ages}−${EFo} = ${Anetto} €/m²; A₀,uml = ${ADa}−${EFo} = ${Auml} €/m² → E_Uml = ${fNum(EUml, 2)} €/(m²a); AN_K = ${Anetto}·${fNum(a, 6)} = ${fNum(Anetto * a, 2)} → AN_Verm = <strong>${fNum(ANV, 2)} €/(m²a)</strong>.`
+        };
+      }
+    },
+    {
+      id: 'g10', card: '10', label: '10 · Kritische Investition A_0,krit',
+      build() {
+        const dKE = pick([3500, 5000, 6357, 8000]);
+        const iPct = pick([2.5, 3, 4]);
+        const jPct = pick([0, 3, 5]);
+        const T = pick([15, 20]);
+        const f = jPct === 0 ? RBF(iPct / 100, T) : DYNRBF(iPct / 100, jPct / 100, T);
+        const Akrit = dKE * f;
+        return {
+          prompt: `Eine Dämmmaßnahme spart im 1. Jahr <strong>${fEur(dKE, 0)}/a</strong> ein (i = ${fNum(iPct, 1)} %, Preissteigerung j = ${jPct} %, T = ${T} a). Wie hoch darf die Anfangsinvestition A<sub>0,krit</sub> maximal sein?`,
+          unit: '€', ans: Akrit,
+          tip: `Karte 10: A₀,krit = ΔK_E(1) · ${jPct === 0 ? 'RBF (da j = 0)' : 'DYNRBF'}.`,
+          sol: `${jPct === 0 ? 'RBF' : 'DYNRBF'} = ${fNum(f, 6)} a → A₀,krit = ${dKE} · ${fNum(f, 6)} = <strong>${fEur(Akrit, 2)}</strong>.`
+        };
+      }
+    },
+    {
+      id: 'g11', card: '11', label: '11 · NWA: Kritisches Gewicht g_1,krit [%]',
+      build() {
+        const e11 = 5.0;
+        const e12 = pick([2.5, 3.0, 3.33, 3.5]);
+        const e21 = pick([0.35, 0.8, 1.2]);
+        const e22 = pick([4.2, 4.5, 4.65]);
+        const g1k = ((e22 - e21) / ((e11 - e12) + (e22 - e21))) * 100;
+        return {
+          prompt: `NWA mit 2 Kriterien (0–5 Pkt.): Kriterium 1 liefert e<sub>1,1</sub> = ${fNum(e11, 2)} (V1) vs. e<sub>1,2</sub> = ${fNum(e12, 2)} (V2). Kriterium 2 liefert e<sub>2,1</sub> = ${fNum(e21, 2)} (V1) vs. e<sub>2,2</sub> = ${fNum(e22, 2)} (V2). Bei welchem Gewicht g<sub>1,krit</sub> in <strong>%</strong> sind beide Varianten gleichwertig?`,
+          unit: '%', ans: g1k,
+          tip: `Karte 11 (Schritt 3): g₁,krit = (e₂,₂ − e₂,₁) / ((e₁,₁ − e₁,₂) + (e₂,₂ − e₂,₁)), dann × 100 für %.`,
+          sol: `Zähler = ${fNum(e22 - e21, 2)}; Nenner = ${fNum(e11 - e12, 2)} + ${fNum(e22 - e21, 2)} = ${fNum((e11 - e12) + (e22 - e21), 2)} → g₁,krit = <strong>${fNum(g1k, 2)} %</strong>.`
+        };
+      }
+    },
+    {
+      id: 'g12', card: '12', label: '12 · Bauphysik: Heizenergieeinsparung ΔQ_E,h',
+      build() {
+        const UIst = pick([1.5, 1.78, 2.1]);
+        const USoll = pick([0.20, 0.24, 0.29]);
+        const A = pick([200, 500, 956]);
+        const Fxi = pick([0.80, 1.00]);
+        const Gt = pick([2964, 3120, 3880]);
+        const eta = pick([0.90, 0.92, 0.95]);
+        const dQ = ((UIst - USoll) * A * Fxi * Gt * 24) / (eta * 1000);
+        return {
+          prompt: `Dämmung verbessert U von <strong>${fNum(UIst, 2)}</strong> auf <strong>${fNum(USoll, 2)} W/(m²K)</strong> auf Fläche A<sub>Dä</sub> = <strong>${A} m²</strong> (F<sub>xi</sub> = ${fNum(Fxi, 2)}, G<sub>t,NA</sub> = ${Gt} Kd/a, η<sub>a,WE</sub> = ${fNum(eta, 2)}). Berechnen Sie ΔQ<sub>E,h</sub> in kWh/a.`,
+          unit: 'kWh/a', ans: dQ,
+          tip: `Karte 12 (Dämmung Schritt 2): ΔQ_E,h = ((U_Ist − U_Soll) · A_Dä · F_xi · G_t,NA · 24) / (η_a,WE · 1.000).`,
+          sol: `ΔU = ${fNum(UIst - USoll, 2)} → ΔQ_E,h = (${fNum(UIst - USoll, 2)}·${A}·${fNum(Fxi, 2)}·${Gt}·24) / (${fNum(eta, 2)}·1.000) = <strong>${fNum(dQ, 2)} kWh/a</strong>.`
+        };
+      }
+    }
+  ];
+
+  // ---------- 15 MULTIPLE-CHOICE QUIZ QUESTIONS ----------
+  const QUIZ = [
+    { q: 'Was bedeutet ein Kapitalwert von genau K = 0 € bei i = 4 %?', opts: ['Das Projekt macht Verlust.', 'Das Projekt erwirtschaftet exakt die geforderte Verzinsung von 4 % (Indifferenz).', 'Die Amortisationsdauer ist 0 Jahre.'], ok: 1, exp: 'Bei K = 0 € schlägt das Projekt die Bankanlage zu 4 % um genau 0 € — also exakt 4 % Rendite (Indifferenzpunkt).' },
+    { q: 'Alle Varianten im Variantenvergleich haben einen negativen Kapitalwert (K₁ = −12.000 €, K₂ = −18.000 €). Welche gewinnt?', opts: ['Keine, es darf nicht verglichen werden.', 'K₁ (−12.000 €), weil max K bzw. min |K| gilt.', 'K₂ (−18.000 €), weil 18.000 größer ist.'], ok: 1, exp: 'Bei reinen Auszahlungsprojekten (z. B. Wärmeerzeuger) wählt man immer den Wert am nächsten bei Null (max K bzw. max AN).' },
+    { q: 'Barkauf (A₀ = 20.000 €) vs. 0-%-Raten (5 × 4.000 €). Dein Bankzins ist 3 %. Wann ist Finanzieren besser?', opts: ['Wenn i_Fin < i_Anl (hier 0 % < 3 %), also ist 0-%-Finanzierung besser.', 'Barkauf ist immer besser.', 'Nur wenn i_Fin > i_Anl ist.'], ok: 0, exp: 'Weil du dein Geld während der 5 Jahre zu 3 % anlegen kannst, ist der Barwert der 0-%-Raten kleiner als 20.000 €.' },
+    { q: 'Welche Formel gilt bei DYNRBF, wenn der Zins i und die Preissteigerung j exakt gleich groß sind?', opts: ['DYNRBF = 0', 'DYNRBF = T / (1 + i)', 'DYNRBF = 1 / i'], ok: 1, exp: 'Bei i = j wäre der Nenner (q − r) gleich Null — daher greift die Sonderformel DYNRBF = T / q = T / (1 + i).' },
+    { q: 'In der VDI 2067-1 willst du aus dem Nutzwärmebedarf Q_WE,h eines Kessels die Brennstoffmenge Q_E berechnen. Wie?', opts: ['Q_WE,h · η_a', 'Q_WE,h / η_a', 'Q_WE,h − η_a'], ok: 1, exp: 'Da ein Kessel Verluste hat (η_a < 1), brauchst du MEHR Brennstoff als Nutzwärme: immer teilen durch η_a (oder β_a bei WP).' },
+    { q: 'Wie berechnest du die Anzahl Ersatzbeschaffungen n bei Gesamtlaufzeit T = 20 a und Lebensdauer T_N = 10 a?', opts: ['20 / 10 = 2', 'abrunden((20 − 1) / 10) = 1 (in t = 10; bei t = 20 Projektende!)', '0'], ok: 1, exp: 'Genau bei Projektende t = T wird nichts mehr neu eingebaut! Darum n = abrunden((T − 1)/T_N) = 1.' },
+    { q: 'Wann ist das Verfahren des Internen Zinsfußes i_I NICHT anwendbar?', opts: ['Bei konstanter Rente', 'Beim Variantenvergleich und bei > 1 Vorzeichenwechsel in der Zahlungsreihe', 'Bei Dämmung'], ok: 1, exp: 'Mehrere VZW erzeugen mehrere Nullstellen (oder keine, D < 0), und beim Variantenvergleich führt ein höheres i_I oft zu geringerem absolutem Gewinn K.' },
+    { q: 'Was passiert in der VoFi-Zeile Z7 (Steuern), wenn EBT_t in einem Jahr (z. B. Wechselrichter-Ersatz) negativ wird?', opts: ['Steuer = 0', 'Steuer wird negativ → in Z10 (−Steuer) wird daraus eine positive Steuererstattung', 'VoFi bricht ab'], ok: 1, exp: 'Im Verlustausgleich sinkt deine gesamte Steuerlast: Steuer_t = EBT_t · s < 0, minus minus gibt + cashflow.' },
+    { q: 'Worauf wird beim VoFi-Verkauf am Projektende (t = T) der Veräußerungsgewinn VG bezogen?', opts: ['Auf den historischen Kaufpreis A₀', 'Auf den steuerlichen Restbuchwert RBW_T = A₀ − T · AfA', 'Auf die letzte Miete'], ok: 1, exp: 'Weil die AfA schon steuermindernd abgezogen wurde, bildet E_Verk,T − RBW_T den steuerpflichtigen Veräußerungsgewinn.' },
+    { q: 'Wie wirken Fördermittel E₀,Fö in Variante V3 (§ 559a BGB Vermieter–Mieter)?', opts: ['Nur bei der Vermieter-Investition abziehen', 'Bei A₀,netto (Vermieter) UND bei der Umlagebasis A₀,Dä abziehen', 'Nur bei der Miete des Mieters abziehen'], ok: 1, exp: '§ 559a BGB schreibt vor, dass öffentliche Zuschüsse die umlagefähigen Modernisierungskosten kürzen!' },
+    { q: 'Bei einer Dämmung ergab die K-W-R einen kritischen Energiepreis von k_krit = 2,76 ct/kWh. Aktuell kostet Gas 7,0 ct/kWh. Ist die Dämmung wirtschaftlich?', opts: ['Ja, da aktueller Preis 7,0 ≥ 2,76 ct/kWh.', 'Nein, sie müsste über 7 ct kosten.', 'Kann man nicht sagen.'], ok: 0, exp: 'Je teurer die Energie, desto wertvoller jede gesparte kWh! Solange k_E ≥ k_krit, gilt K ≥ 0.' },
+    { q: 'Wann ergibt eine Einzelzahlung nach t = ln(4.000/2.000)/ln(1,02) = 35,0028 Jahren „mehr als 4.000 €“ bei jährlicher Verzinsung?', opts: ['Nach 35 Jahren', 'Erst ab dem 36. Jahr', 'Nach 34 Jahren'], ok: 1, exp: 'Bei 35 Jahren liegt der Stand noch knapp unter 4.000 € — erst nach Aufrunden auf 36 Jahre ist die Hürde streng überschritten.' },
+    { q: 'Welche Wärmeübergangswiderstände R_si und R_se gelten standardmäßig für eine Außenwand (waagerechter Wärmestrom)?', opts: ['0,10 und 0,04 m²K/W', '0,13 und 0,04 m²K/W', '0,17 und 0,04 m²K/W'], ok: 1, exp: 'OGD nach oben: 0,10/0,04 | Außenwand waagerecht: 0,13/0,04 | Kellerdecke nach unten: 0,17/0,04.' },
+    { q: 'Warum musst du bei der Solarthermie-Monatsbilanz Q_nutz,m = min(Q_theor,m; Q_Nutz,WWB) bilden?', opts: ['Weil Kollektoren im Sommer abgeschaltet sind', 'Weil Überschüsse aus dem Sommer nicht für den Winter gespeichert werden können', 'Weil η_WWB sonst negativ wird'], ok: 1, exp: 'Was die Sonne im Juli mehr liefert als im Juli an Warmwasser gebraucht wird, verfällt ungenutzt.' },
+    { q: 'Was musst du bei der Wohnungslüftung (WRG) vor Berechnung von Δn = n_Anl · η_WRG unbedingt tun?', opts: ['Die Infiltration n_Inf von der Fensterlüftung n_FL abziehen (n_Anl = n_FL − n_Inf)', 'Beide addieren', 'Mit 0,80 teilen'], ok: 0, exp: 'Undichte Fugen (n_Inf) strömen am Wärmetauscher vorbei; nur der mechanische Anteil n_Anl durchläuft die WRG.' }
+  ];
+
+  // ---------- UI STATE & RENDERERS ----------
+  let activeTab = 'compass';
+  let activeCoachId = '01';
+  let learned = new Set(loadState('b440_learned_cards', []));
+  let fcKnown = new Set(loadState('b440_fc_known', []));
+  let fcFilter = 'Alle';
+  let fcOnlyOpen = false;
+  let fcOrder = FLASHCARDS.map(c => c.id);
+  let fcPos = 0;
+  let fcFlipped = false;
+  let activeCalcIdx = 0;
+  let currentCalcProblem = null;
+  let arenaStats = { ok: 0, total: 0 };
+  let quizIdx = 0;
+  let quizAnswered = false;
+  let quizScore = { ok: 0, total: 0 };
+
+  function updateHeaderProgress() {
+    document.getElementById('hdr-progress-text').textContent = `${learned.size} / ${CARDS.length}`;
+    document.getElementById('hdr-progress-bar').style.width = `${Math.round((learned.size / CARDS.length) * 100)}%`;
+  }
+
+  function switchTab(name) {
+    activeTab = name;
+    document.querySelectorAll('.tab-panel').forEach(el => el.classList.toggle('hidden', el.id !== `tab-${name}`));
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      const on = btn.dataset.tab === name;
+      btn.className = `nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
+        on
+          ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+          : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--content)]'
+      }`;
+    });
+  }
+  document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+  // ---------- TAB 1: COMPASS ----------
+  const SCENARIOS = [
+    { label: 'Geld anlegen / Zielzeit / Abhebung', card: '02', kw: 'einzelzahlung sparziel laufzeit abhebung zinseszins zinsen variabel' },
+    { label: 'Rente / Wohnrecht / Darlehen / Ratenkauf', card: '03', kw: 'rente wohnrecht kredit darlehen barkauf 0% raten tilgung restschuld ewig' },
+    { label: 'Zahlungsreihe LKW / Aktien / Index / Realzins', card: '01', kw: 'lkw fahrzeug aktien dividende depot index basisjahr vorjahr realzins mischzins restwert' },
+    { label: 'Mit Preisänderung (j %) rechnen', card: '04', kw: 'mpä preisänderung steigerung dynrbf wachstum' },
+    { label: 'Kapitalwert K, Endwert EW & Amortisation', card: '05', kw: 'kapitalwert endwert amortisation wann rentabel tabelle opä' },
+    { label: 'Wärmeerzeuger / VDI 2067-1 / Ersatzbeschaffung', card: '06', kw: 'annuität vdi wärmeerzeuger gas wärmepumpe fernwärme ersatzbeschaffung restwert grundpreis' },
+    { label: 'Interner Zinsfuß / QIKV / T = 2', card: '07', kw: 'interner zinsfuss rendite regula falsi qikv modifiziert vorzeichenwechsel' },
+    { label: 'VoFi-Konto, Steuern, AfA, Verkauf, Kontokorrent', card: '08', kw: 'vofi finanzplan steuer afa ebt verkauf restbuchwert kontokorrent entnahme' },
+    { label: 'Vermieter–Mieter § 559 / § 559a', card: '09', kw: 'vermieter mieter umlage 559 559a förderung sowieso win-win dilemma' },
+    { label: 'Kritische Werte („wie teuer max.?“)', card: '10', kw: 'kritisch maximal energiepreis k-w-r dividende zins kipppunkt' },
+    { label: 'Nutzwertanalyse (Punkte & Gewichtung)', card: '11', kw: 'nutzwert nwa punkte gewichtung akzeptanz kritisch' },
+    { label: 'Dämmung (U-Wert) / Solarthermie / WRG / PV', card: '12', kw: 'dämmung u-wert bauphysik solarthermie tww warmwasser lüftung wrg photovoltaik pv' }
+  ];
+
+  function renderCompass(selectedCardId = '05', query = '') {
+    const q = query.trim().toLowerCase();
+    const chipsEl = document.getElementById('compass-chips');
+    const filteredScen = q
+      ? SCENARIOS.filter(s => s.label.toLowerCase().includes(q) || s.kw.includes(q) || s.card === q)
+      : SCENARIOS;
+    const targetCard = filteredScen.length > 0 && q ? filteredScen[0].card : selectedCardId;
+
+    chipsEl.innerHTML = SCENARIOS.map(s => {
+      const active = s.card === targetCard;
+      return `<button data-card="${s.card}" class="compass-chip px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+        active
+          ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+          : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+      }">${s.label}</button>`;
+    }).join('');
+    chipsEl.querySelectorAll('.compass-chip').forEach(btn => {
+      btn.addEventListener('click', () => renderCompass(btn.dataset.card, ''));
+    });
+
+    const c = CARDS.find(x => x.id === targetCard) || CARDS[0];
+    const g = GROUPS[c.group];
+    document.getElementById('compass-result').innerHTML = `
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold text-white" style="background:${g.color}">Karte ${c.id}</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold">${c.title}</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">${g.label} · ${c.ex}</span>
+          </div>
+        </div>
+        <button id="compass-open-coach" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">
+          Im Karten-Coach öffnen →
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm leading-relaxed">${c.idea}</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+          <div class="font-bold">Signalwörter im Aufgabentext</div>
+          <div class="flex flex-wrap gap-1">${c.signals.map(s => `<span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${s}</span>`).join('')}</div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+          <div class="font-bold">Kernformel &amp; Entscheidungsregel</div>
+          <div class="math py-1">${c.formulaHtml}</div>
+          <div class="text-[var(--success)] font-semibold">${c.rule}</div>
+        </div>
+      </div>
+      <div class="space-y-1.5 text-xs">
+        <div class="font-bold">Dein Schrittplan in der Prüfung:</div>
+        <ol class="list-decimal pl-5 space-y-1 text-[var(--muted-foreground)]">
+          ${c.steps.map(st => `<li>${st}</li>`).join('')}
+        </ol>
+      </div>
+      <div class="p-3 rounded-lg bg-[var(--content)] border-l-4 text-xs" style="border-left-color:var(--error)">
+        <strong class="text-[var(--error)]">Prüfungsfalle:</strong> ${c.trap}
+      </div>
+    `;
+    document.getElementById('compass-open-coach').addEventListener('click', () => {
+      activeCoachId = c.id;
+      renderCoach();
+      switchTab('coach');
+    });
+  }
+  document.getElementById('compass-search').addEventListener('input', (e) => renderCompass('05', e.target.value));
+
+  // ---------- TAB 2: KARTEN-COACH ----------
+  let activeSymbolIdx = 0;
+  function renderCoach() {
+    const navEl = document.getElementById('coach-nav');
+    navEl.innerHTML = CARDS.map(c => {
+      const on = c.id === activeCoachId;
+      const done = learned.has(c.id);
+      const g = GROUPS[c.group];
+      return `<button data-cid="${c.id}" class="coach-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold border flex items-center gap-1.5 transition-colors ${
+        on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+      }">
+        <span class="w-2 h-2 rounded-full inline-block" style="background:${on ? 'currentColor' : g.color}"></span>
+        <span>${c.id}</span>
+        ${done ? '<span class="text-[var(--success)] font-bold">✓</span>' : ''}
+      </button>`;
+    }).join('');
+    navEl.querySelectorAll('.coach-pill').forEach(b => b.addEventListener('click', () => {
+      activeCoachId = b.dataset.cid;
+      activeSymbolIdx = 0;
+      renderCoach();
+    }));
+
+    const c = CARDS.find(x => x.id === activeCoachId) || CARDS[0];
+    const g = GROUPS[c.group];
+    const isDone = learned.has(c.id);
+    if (activeSymbolIdx >= c.symbols.length) activeSymbolIdx = 0;
+    const sym = c.symbols[activeSymbolIdx];
+
+    document.getElementById('coach-detail').innerHTML = `
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold text-white" style="background:${g.color}">Karte ${c.id}</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">${c.title}</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">${g.label} · ${c.ex}</span>
+          </div>
+        </div>
+        <button id="coach-toggle-done" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+          isDone ? 'bg-[var(--success)] text-white border-[var(--success)]' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]'
+        }">${isDone ? 'Verstanden ✓ (abwählen)' : 'Als verstanden abhaken ✓'}</button>
+      </div>
+
+      <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+        <div class="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-wider">Im Klartext</div>
+        <p class="text-xs sm:text-sm leading-relaxed">${c.idea}</p>
+      </div>
+
+      <!-- Interactive Symbol Explorer -->
+      <div class="space-y-2">
+        <div class="text-xs font-bold">Formelzeichen anklicken (Was bedeutet jedes Kürzel?):</div>
+        <div id="coach-sym-chips" class="flex flex-wrap gap-1.5">
+          ${c.symbols.map((item, idx) => `
+            <button data-sidx="${idx}" class="sym-chip px-2.5 py-1 rounded-md text-xs font-mono font-semibold border transition-colors ${
+              idx === activeSymbolIdx ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+            }">${item.s}</button>
+          `).join('')}
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-sm">${sym.s} — ${sym.n}</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">${sym.u}</span>
+          </div>
+          <p class="text-[var(--muted-foreground)]">${sym.d}</p>
+          <div><strong>Beispiel:</strong> ${sym.ex}</div>
+        </div>
+      </div>
+
+      <!-- Step-by-step -->
+      <div class="space-y-2 text-xs sm:text-sm">
+        <div class="font-bold">Rezept &amp; Schrittfolge:</div>
+        <ol class="list-decimal pl-5 space-y-1">
+          ${c.steps.map(st => `<li>${st}</li>`).join('')}
+        </ol>
+        <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs">
+          <span class="font-semibold text-[var(--success)]">Entscheidung:</span> ${c.rule}
+        </div>
+      </div>
+
+      <!-- Collapsible Real Example -->
+      <details class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 text-xs">
+        <summary class="cursor-pointer font-bold select-none">Mini-Beispiel mit echten Übungszahlen aufklappen: ${c.example.title}</summary>
+        <div class="mt-2.5 space-y-1 text-[var(--muted-foreground)] border-t border-[var(--border)] pt-2">
+          ${c.example.lines.map(l => `<div>${l}</div>`).join('')}
+        </div>
+      </details>
+
+      <!-- Trap -->
+      <div class="p-3 rounded-lg bg-[var(--content)] border-l-4 text-xs" style="border-left-color:var(--error)">
+        <strong class="text-[var(--error)]">Typische Prüfungsfalle:</strong> ${c.trap}
+      </div>
+    `;
+
+    document.getElementById('coach-toggle-done').addEventListener('click', () => {
+      if (learned.has(c.id)) learned.delete(c.id);
+      else learned.add(c.id);
+      saveState('b440_learned_cards', Array.from(learned));
+      updateHeaderProgress();
+      renderCoach();
+    });
+    document.querySelectorAll('.sym-chip').forEach(b => {
+      b.addEventListener('click', () => {
+        activeSymbolIdx = parseInt(b.dataset.sidx, 10);
+        renderCoach();
+      });
+    });
+  }
+
+  // ---------- TAB 3: FLASHCARDS ----------
+  const FC_CATS = ['Alle', 'Basis & FiMa (01–03)', 'Dynamik (04–07)', 'VoFi / VM / KWR (08–10)', 'NWA & Technik (11–12)'];
+  function getFilteredFC() {
+    let list = fcOrder.map(id => FLASHCARDS.find(c => c.id === id)).filter(Boolean);
+    if (fcFilter !== 'Alle') list = list.filter(c => c.cat === fcFilter);
+    if (fcOnlyOpen) list = list.filter(c => !fcKnown.has(c.id));
+    return list;
+  }
+
+  function renderFlashcards() {
+    document.getElementById('fc-filters').innerHTML = FC_CATS.map(cat => `
+      <button data-cat="${cat}" class="fc-fbtn px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+        fcFilter === cat ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]'
+      }">${cat}</button>
+    `).join('');
+    document.querySelectorAll('.fc-fbtn').forEach(b => b.addEventListener('click', () => {
+      fcFilter = b.dataset.cat; fcPos = 0; fcFlipped = false; renderFlashcards();
+    }));
+
+    const poolAllCat = fcFilter === 'Alle' ? FLASHCARDS : FLASHCARDS.filter(c => c.cat === fcFilter);
+    const knownInCat = poolAllCat.filter(c => fcKnown.has(c.id)).length;
+    document.getElementById('fc-known-stat').textContent = `${knownInCat} / ${poolAllCat.length}`;
+    document.getElementById('fc-known-bar').style.width = `${poolAllCat.length ? Math.round((knownInCat / poolAllCat.length) * 100) : 0}%`;
+
+    const list = getFilteredFC();
+    const face = document.getElementById('fc-face');
+    if (list.length === 0) {
+      document.getElementById('fc-cat-badge').textContent = fcFilter;
+      document.getElementById('fc-counter').textContent = '0 / 0';
+      document.getElementById('fc-status-dot').textContent = '';
+      face.innerHTML = `<div class="text-sm font-bold text-[var(--success)]">Alle Karten in diesem Filter sitzen! 🎉</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Deaktiviere „Nur offene“ oder klicke auf „Zurücksetzen“, um neu zu üben.</div>`;
+      return;
+    }
+    if (fcPos >= list.length) fcPos = 0;
+    const card = list[fcPos];
+    document.getElementById('fc-cat-badge').textContent = card.cat;
+    document.getElementById('fc-counter').textContent = `${fcPos + 1} / ${list.length}`;
+    document.getElementById('fc-status-dot').innerHTML = fcKnown.has(card.id)
+      ? '<span class="text-[var(--success)] font-semibold">Bereits gekonnt ✓</span>'
+      : '<span class="text-[var(--muted-foreground)]">Noch offen</span>';
+
+    face.innerHTML = !fcFlipped
+      ? `<div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Frage</div>
+         <div class="text-base sm:text-lg font-bold leading-snug">${card.q}</div>`
+      : `<div class="text-xs uppercase tracking-wider text-[var(--success)] font-bold">Antwort</div>
+         <div class="text-sm sm:text-base font-semibold leading-snug">${card.a}</div>
+         <div class="text-xs text-[var(--muted-foreground)] pt-2">Beispiel: ${card.ex}</div>`;
+  }
+
+  document.getElementById('fc-card-box').addEventListener('click', () => { fcFlipped = !fcFlipped; renderFlashcards(); });
+  document.getElementById('fc-card-box').addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); fcFlipped = !fcFlipped; renderFlashcards(); } });
+  document.getElementById('fc-next').addEventListener('click', () => { const n = getFilteredFC().length; if (n) { fcPos = (fcPos + 1) % n; fcFlipped = false; renderFlashcards(); } });
+  document.getElementById('fc-prev').addEventListener('click', () => { const n = getFilteredFC().length; if (n) { fcPos = (fcPos - 1 + n) % n; fcFlipped = false; renderFlashcards(); } });
+  document.getElementById('fc-mark-known').addEventListener('click', () => {
+    const list = getFilteredFC();
+    if (!list.length) return;
+    fcKnown.add(list[fcPos].id);
+    saveState('b440_fc_known', Array.from(fcKnown));
+    fcFlipped = false;
+    if (!fcOnlyOpen && list.length > 1) fcPos = (fcPos + 1) % list.length;
+    renderFlashcards();
+  });
+  document.getElementById('fc-mark-again').addEventListener('click', () => {
+    const list = getFilteredFC();
+    if (!list.length) return;
+    fcKnown.delete(list[fcPos].id);
+    saveState('b440_fc_known', Array.from(fcKnown));
+    fcFlipped = false;
+    if (list.length > 1) fcPos = (fcPos + 1) % list.length;
+    renderFlashcards();
+  });
+  document.getElementById('fc-only-open').addEventListener('change', (e) => { fcOnlyOpen = e.target.checked; fcPos = 0; fcFlipped = false; renderFlashcards(); });
+  document.getElementById('fc-shuffle').addEventListener('click', () => {
+    for (let i = fcOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+    }
+    fcPos = 0; fcFlipped = false; renderFlashcards();
+  });
+  document.getElementById('fc-reset').addEventListener('click', () => {
+    fcKnown.clear(); saveState('b440_fc_known', []); fcPos = 0; fcFlipped = false; renderFlashcards();
+  });
+
+  // ---------- TAB 4: ÜBUNGS-ARENA ----------
+  let arenaMode = 'calc';
+  function setArenaMode(mode) {
+    arenaMode = mode;
+    document.getElementById('arena-calc-wrap').classList.toggle('hidden', mode !== 'calc');
+    document.getElementById('arena-quiz-wrap').classList.toggle('hidden', mode !== 'quiz');
+    document.getElementById('arena-mode-calc').className = `px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
+      mode === 'calc' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]'
+    }`;
+    document.getElementById('arena-mode-quiz').className = `px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
+      mode === 'quiz' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]'
+    }`;
+    updateArenaBadge();
+  }
+  function updateArenaBadge() {
+    document.getElementById('arena-score-badge').textContent = arenaMode === 'calc'
+      ? `Rechen-Treffer: ${arenaStats.ok} / ${arenaStats.total}`
+      : `Quiz-Treffer: ${quizScore.ok} / ${quizScore.total}`;
+  }
+  document.getElementById('arena-mode-calc').addEventListener('click', () => setArenaMode('calc'));
+  document.getElementById('arena-mode-quiz').addEventListener('click', () => setArenaMode('quiz'));
+
+  function renderCalcTopic(newProblem = true) {
+    const pillsEl = document.getElementById('calc-topic-pills');
+    pillsEl.innerHTML = GENERATORS.map((g, idx) => `
+      <button data-gidx="${idx}" class="calc-gbtn px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+        idx === activeCalcIdx ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]'
+      }">${g.label}</button>
+    `).join('');
+    pillsEl.querySelectorAll('.calc-gbtn').forEach(b => b.addEventListener('click', () => {
+      activeCalcIdx = parseInt(b.dataset.gidx, 10);
+      renderCalcTopic(true);
+    }));
+
+    const gen = GENERATORS[activeCalcIdx];
+    if (newProblem || !currentCalcProblem) currentCalcProblem = gen.build();
+    const p = currentCalcProblem;
+    document.getElementById('calc-card').innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold">Karte ${gen.card}</span>
+          <span class="text-sm font-bold">${gen.label}</span>
+        </div>
+        <button id="calc-new" class="px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold hover:border-[var(--primary)]">Neue Zahlen ↻</button>
+      </div>
+      <p class="text-xs sm:text-sm leading-relaxed">${p.prompt}</p>
+      <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+        <div class="flex items-center gap-2 flex-1">
+          <input id="calc-inp" type="text" placeholder="Dein Ergebnis (Komma oder Punkt) …"
+            class="flex-1 px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          <span class="text-xs font-semibold text-[var(--muted-foreground)] shrink-0">${p.unit}</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="calc-check" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold">Prüfen</button>
+          <button id="calc-tip-btn" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium">Tipp</button>
+          <button id="calc-sol-btn" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium">Rechenweg</button>
+        </div>
+      </div>
+      <div id="calc-feedback" class="hidden p-3 rounded-lg border text-xs"></div>
+      <div id="calc-tip-box" class="hidden p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">${p.tip}</div>
+      <div id="calc-sol-box" class="hidden p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs leading-relaxed">${p.sol}</div>
+    `;
+    document.getElementById('calc-new').addEventListener('click', () => renderCalcTopic(true));
+    document.getElementById('calc-tip-btn').addEventListener('click', () => document.getElementById('calc-tip-box').classList.toggle('hidden'));
+    document.getElementById('calc-sol-btn').addEventListener('click', () => document.getElementById('calc-sol-box').classList.toggle('hidden'));
+
+    const checkFn = () => {
+      const val = parseDe(document.getElementById('calc-inp').value);
+      const fb = document.getElementById('calc-feedback');
+      fb.classList.remove('hidden');
+      if (!Number.isFinite(val)) {
+        fb.className = 'p-3 rounded-lg border text-xs border-[var(--warning)] text-[var(--warning)]';
+        fb.textContent = 'Bitte eine gültige Zahl eingeben (z. B. −20730,22 oder 11,35).';
+        return;
+      }
+      const tol = Math.max(0.05, Math.abs(p.ans) * 0.012);
+      const ok = Math.abs(val - p.ans) <= tol;
+      arenaStats.total += 1;
+      if (ok) arenaStats.ok += 1;
+      updateArenaBadge();
+      if (ok) {
+        fb.className = 'p-3 rounded-lg border text-xs border-[var(--success)] bg-[var(--content)]';
+        fb.innerHTML = `<strong class="text-[var(--success)]">Richtig! ✓</strong> Dein Wert ${fNum(val, 2)} ${p.unit} passt exakt zur Musterlösung (${fNum(p.ans, 2)} ${p.unit}).`;
+      } else {
+        fb.className = 'p-3 rounded-lg border text-xs border-[var(--error)] bg-[var(--content)]';
+        fb.innerHTML = `<strong class="text-[var(--error)]">Noch nicht ganz ×</strong> Du hast ${fNum(val, 2)} ${p.unit}, erwartet wird <strong>${fNum(p.ans, 2)} ${p.unit}</strong>. Schau dir „Tipp“ oder „Rechenweg“ an!`;
+      }
+    };
+    document.getElementById('calc-check').addEventListener('click', checkFn);
+    document.getElementById('calc-inp').addEventListener('keydown', (e) => { if (e.key === 'Enter') checkFn(); });
+  }
+
+  function renderQuiz() {
+    const qObj = QUIZ[quizIdx];
+    quizAnswered = false;
+    document.getElementById('quiz-card').innerHTML = `
+      <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pb-2 border-b border-[var(--border)]">
+        <span class="font-bold">Prüfungsfrage ${quizIdx + 1} / ${QUIZ.length}</span>
+        <button id="quiz-reset" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] font-medium">Neu starten</button>
+      </div>
+      <div class="text-sm sm:text-base font-bold leading-snug">${qObj.q}</div>
+      <div id="quiz-opts" class="space-y-2">
+        ${qObj.opts.map((opt, idx) => `
+          <button data-oidx="${idx}" class="quiz-opt w-full text-left px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-xs sm:text-sm transition-colors">
+            <span class="font-bold mr-2">${String.fromCharCode(65 + idx)})</span>${opt}
+          </button>
+        `).join('')}
+      </div>
+      <div id="quiz-fb" class="hidden p-3 rounded-lg border text-xs"></div>
+      <div class="flex justify-between pt-2">
+        <button id="quiz-prev" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium">← Vorherige</button>
+        <button id="quiz-next" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Nächste Frage →</button>
+      </div>
+    `;
+    document.getElementById('quiz-reset').addEventListener('click', () => { quizIdx = 0; quizScore = { ok: 0, total: 0 }; updateArenaBadge(); renderQuiz(); });
+    document.getElementById('quiz-prev').addEventListener('click', () => { quizIdx = (quizIdx - 1 + QUIZ.length) % QUIZ.length; renderQuiz(); });
+    document.getElementById('quiz-next').addEventListener('click', () => { quizIdx = (quizIdx + 1) % QUIZ.length; renderQuiz(); });
+    document.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const chosen = parseInt(btn.dataset.oidx, 10);
+      const ok = chosen === qObj.ok;
+      quizScore.total += 1;
+      if (ok) quizScore.ok += 1;
+      updateArenaBadge();
+      document.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        if (i === qObj.ok) b.style.borderColor = 'var(--success)';
+        else if (i === chosen) b.style.borderColor = 'var(--error)';
+      });
+      const fb = document.getElementById('quiz-fb');
+      fb.classList.remove('hidden');
+      fb.className = `p-3 rounded-lg border text-xs bg-[var(--content)] ${ok ? 'border-[var(--success)]' : 'border-[var(--error)]'}`;
+      fb.innerHTML = `<strong class="${ok ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${ok ? 'Volltreffer! ✓' : 'Leider falsch ×'}</strong> ${qObj.exp}`;
+    }));
+  }
+
+  // ---------- TAB 5: FORMEL-SPIELPLATZ ----------
+  function switchSim(id) {
+    document.querySelectorAll('.sim-panel').forEach(el => el.classList.toggle('hidden', el.id !== `sim-${id}`));
+    document.querySelectorAll('.sim-btn').forEach(b => {
+      const on = b.dataset.sim === id;
+      b.className = `sim-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border ${
+        on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]'
+      }`;
+    });
+  }
+  document.querySelectorAll('.sim-btn').forEach(b => b.addEventListener('click', () => switchSim(b.dataset.sim)));
+
+  // Sim 1: Kapitalwert, DYNRBF, Amortisation + SVG Chart
+  function updateSim1() {
+    const A0 = +document.getElementById('s1-a0').value;
+    const Z1 = +document.getElementById('s1-z1').value;
+    const iPct = +document.getElementById('s1-i').value;
+    const jPct = +document.getElementById('s1-j').value;
+    const T = +document.getElementById('s1-t').value;
+    document.getElementById('s1-a0-v').textContent = fEur(A0, 0);
+    document.getElementById('s1-z1-v').textContent = fEur(Z1, 0) + '/a';
+    document.getElementById('s1-i-v').textContent = fNum(iPct, 1) + ' %';
+    document.getElementById('s1-j-v').textContent = fNum(jPct, 1) + ' %';
+    document.getElementById('s1-t-v').textContent = T + ' a';
+
+    const i = iPct / 100, j = jPct / 100, q = 1 + i, r = 1 + j;
+    const rbf = RBF(i, T);
+    const dyn = DYNRBF(i, j, T);
+    const a = 1 / rbf;
+    const B = Z1 * dyn;
+    const K = -A0 + B;
+    const EW = K * Math.pow(q, T);
+    const AN = K * a;
+    const Akrit = Z1 * dyn;
+    const imod = (q * Math.pow(Math.max(1e-9, 1 + K / A0), 1 / T) - 1) * 100;
+
+    let TA = Infinity;
+    if (Math.abs(i - j) < 1e-10) TA = (A0 * q) / Z1;
+    else if (j === 0) {
+      const arg = 1 - (A0 * i) / Z1;
+      if (arg > 0 && i > 0) TA = -Math.log(arg) / Math.log(q);
+      else if (i === 0) TA = A0 / Z1;
+    } else {
+      const arg = 1 - (A0 * (q - r)) / Z1;
+      if (arg > 0) TA = Math.log(arg) / Math.log(r / q);
+    }
+
+    const box = (lbl, val, sub = '', tone = '') => `
+      <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+        <div class="text-[var(--muted-foreground)]">${lbl}</div>
+        <div class="text-sm font-bold tabular-nums ${tone}">${val}</div>
+        ${sub ? `<div class="text-xs text-[var(--muted-foreground)]">${sub}</div>` : ''}
+      </div>`;
+
+    document.getElementById('s1-metrics').innerHTML = [
+      box('Kapitalwert K (t = 0)', fEur(K, 0), K >= 0 ? 'Vorteilhaft ✓' : 'Unwirtschaftlich ×', K >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'),
+      box('Endwert EW (t = T)', fEur(EW, 0), `Annuität: ${fEur(AN, 0)}/a`),
+      box('DYNRBF / RBF', `${fNum(dyn, 3)} a`, `oPÄ RBF: ${fNum(rbf, 3)} a · a: ${fNum(a, 4)}`),
+      box('Amortisation T_A / A₀,krit', Number.isFinite(TA) ? `${fNum(TA, 2)} a` : 'nie (∞)', `A₀,krit: ${fEur(Akrit, 0)} · i_Mod: ${K + A0 > 0 ? fNum(imod, 2) + '%' : '—'}`)
+    ].join('');
+
+    // Build K_t array for SVG bar chart
+    const pts = [-A0];
+    let cum = -A0;
+    for (let t = 1; t <= T; t++) {
+      const Zt = Z1 * Math.pow(r, t - 1);
+      const Bt = Zt * Math.pow(q, -t);
+      cum += Bt;
+      pts.push(cum);
+    }
+    const maxAbs = Math.max(1000, ...pts.map(v => Math.abs(v)));
+    const W = 720, H = 210, padL = 56, padR = 12, padT = 16, padB = 26;
+    const chW = W - padL - padR, chH = H - padT - padB;
+    const zeroY = padT + chH / 2;
+    const scale = (chH / 2 - 8) / maxAbs;
+    const stepW = chW / pts.length;
+    const barW = Math.max(6, stepW * 0.68);
+
+    const bars = pts.map((v, idx) => {
+      const x = padL + idx * stepW + (stepW - barW) / 2;
+      const h = Math.max(2, Math.abs(v) * scale);
+      const y = v >= 0 ? zeroY - h : zeroY;
+      const fill = v >= 0 ? 'var(--success)' : 'var(--error)';
+      const showLbl = idx === 0 || idx === T || idx % 5 === 0;
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${fill}" opacity="0.88"><title>t=${idx}: ${fEur(v, 0)}</title></rect>`
+        + (showLbl ? `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${idx}</text>` : '');
+    }).join('');
+
+    document.getElementById('s1-svg-wrap').innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[460px] h-auto" role="img" aria-label="Kumulierter Kapitalwert">
+        <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="var(--border)" stroke-width="1.5" />
+        <text x="${padL - 6}" y="${padT + 10}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">+${Math.round(maxAbs / 1000)}k</text>
+        <text x="${padL - 6}" y="${zeroY + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">0 €</text>
+        <text x="${padL - 6}" y="${H - padB}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">−${Math.round(maxAbs / 1000)}k</text>
+        ${bars}
+      </svg>`;
+  }
+  ['s1-a0', 's1-z1', 's1-i', 's1-j', 's1-t'].forEach(id => document.getElementById(id).addEventListener('input', updateSim1));
+
+  // Sim 2: Vermieter-Mieter
+  function updateSim2() {
+    const AIN = +document.getElementById('s2-ain').value;
+    const ADa = +document.getElementById('s2-ada').value;
+    const EFo = +document.getElementById('s2-efo').value;
+    const KE = +document.getElementById('s2-ke').value;
+    const iPct = +document.getElementById('s2-i').value;
+    const T = +document.getElementById('s2-t').value;
+    const mPct = +document.getElementById('s2-m').value;
+
+    document.getElementById('s2-ain-v').textContent = `${AIN} €`;
+    document.getElementById('s2-ada-v').textContent = `${ADa} €`;
+    document.getElementById('s2-efo-v').textContent = `${EFo} €`;
+    document.getElementById('s2-ke-v').textContent = `${fNum(KE, 2)} €/(m²a)`;
+    document.getElementById('s2-i-v').textContent = `${fNum(iPct, 1)} %`;
+    document.getElementById('s2-t-v').textContent = `${T} a`;
+    document.getElementById('s2-m-v').textContent = `${fNum(mPct, 1)} %`;
+
+    const Ages = AIN + ADa;
+    const a = ANN(iPct / 100, T), m = mPct / 100;
+    const rows = [
+      { name: 'V1 (Vollumlage oF)', Anet: Ages, Auml: Ages },
+      { name: 'V2 (nur Dämmung oF)', Anet: Ages, Auml: ADa },
+      { name: 'V3 (§ 559a mit Förderung)', Anet: Math.max(0, Ages - EFo), Auml: Math.max(0, ADa - EFo) }
+    ].map(r => {
+      const Euml = r.Auml * m;
+      const ANv = Euml - r.Anet * a;
+      const ANm = KE - Euml;
+      const status = (ANv > 0 && ANm > 0)
+        ? '<span class="font-bold text-[var(--success)]">Win-Win ✓</span>'
+        : (ANv <= 0 && ANm <= 0) ? '<span class="font-bold text-[var(--error)]">Beide ×</span>' : '<span class="font-bold text-[var(--warning)]">Dilemma</span>';
+      return `<tr class="border-t border-[var(--border)]">
+        <td class="py-2 pr-3 font-semibold">${r.name}</td>
+        <td class="py-2 px-2 text-right tabular-nums">${fNum(r.Anet, 0)}</td>
+        <td class="py-2 px-2 text-right tabular-nums">${fNum(r.Auml, 0)}</td>
+        <td class="py-2 px-2 text-right tabular-nums">${fNum(Euml, 2)}</td>
+        <td class="py-2 px-2 text-right tabular-nums font-bold ${ANv >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${fNum(ANv, 2)}</td>
+        <td class="py-2 px-2 text-right tabular-nums font-bold ${ANm >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${fNum(ANm, 2)}</td>
+        <td class="py-2 pl-2 text-right">${status}</td>
+      </tr>`;
+    }).join('');
+
+    document.getElementById('s2-table-wrap').innerHTML = `
+      <table class="w-full text-xs">
+        <thead>
+          <tr class="text-[var(--muted-foreground)] bg-[var(--content)]">
+            <th class="py-2 pr-3 text-left">Variante</th>
+            <th class="py-2 px-2 text-right">A₀,netto [€/m²]</th>
+            <th class="py-2 px-2 text-right">A₀,uml [€/m²]</th>
+            <th class="py-2 px-2 text-right">E_Uml [€/(m²a)]</th>
+            <th class="py-2 px-2 text-right">AN_Verm [€/(m²a)]</th>
+            <th class="py-2 px-2 text-right">AN_Miet [€/(m²a)]</th>
+            <th class="py-2 pl-2 text-right">Urteil</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+  ['s2-ain', 's2-ada', 's2-efo', 's2-ke', 's2-i', 's2-t', 's2-m'].forEach(id => document.getElementById(id).addEventListener('input', updateSim2));
+
+  // Sim 3: Bauphysik
+  function updateSim3() {
+    const dcm = +document.getElementById('s3-d').value;
+    const lam = +document.getElementById('s3-lam').value;
+    const uist = +document.getElementById('s3-uist').value;
+    const area = +document.getElementById('s3-a').value;
+    const fxi = +document.getElementById('s3-fxi').value;
+    const gt = +document.getElementById('s3-gt').value;
+    const eta = +document.getElementById('s3-eta').value;
+    const ke = +document.getElementById('s3-ke').value;
+
+    document.getElementById('s3-d-v').textContent = `${dcm} cm (${fNum(dcm / 100, 2)} m)`;
+    document.getElementById('s3-lam-v').textContent = fNum(lam, 3);
+    document.getElementById('s3-uist-v').textContent = fNum(uist, 2);
+    document.getElementById('s3-a-v').textContent = `${area} m²`;
+    document.getElementById('s3-fxi-v').textContent = fNum(fxi, 2);
+    document.getElementById('s3-gt-v').textContent = `${gt} Kd/a`;
+    document.getElementById('s3-eta-v').textContent = fNum(eta, 2);
+    document.getElementById('s3-ke-v').textContent = `${fNum(ke, 2)} €/kWh`;
+
+    const Rda = (dcm / 100) / lam;
+    const Rist = 1 / uist;
+    const USoll = 1 / (Rist + Rda);
+    const dU = uist - USoll;
+    const dQ = (dU * area * fxi * gt * 24) / (eta * 1000);
+    const dKE = dQ * ke;
+
+    const card = (l, v, s = '') => `
+      <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+        <div class="text-[var(--muted-foreground)]">${l}</div>
+        <div class="text-sm font-bold tabular-nums">${v}</div>
+        ${s ? `<div class="text-xs text-[var(--muted-foreground)]">${s}</div>` : ''}
+      </div>`;
+    document.getElementById('s3-metrics').innerHTML = [
+      card('Zusatz-Widerstand R_Dä', `${fNum(Rda, 3)} m²K/W`, `R_ges: ${fNum(Rist + Rda, 3)}`),
+      card('Neuer U-Wert U_Soll', `${fNum(USoll, 3)} W/(m²K)`),
+      card('Einsparung ΔU', `${fNum(dU, 3)} W/(m²K)`),
+      card('Heizenergie ΔQ_E,h', `${fNum(dQ, 0)} kWh/a`),
+      card('Kosteneinsparung ΔK_E(1)', fEur(dKE, 2) + '/a')
+    ].join('');
+  }
+  ['s3-d', 's3-lam', 's3-uist', 's3-a', 's3-fxi', 's3-gt', 's3-eta', 's3-ke'].forEach(id => document.getElementById(id).addEventListener('input', updateSim3));
+
+  // ---------- THEME TOGGLE ----------
+  const themeBtn = document.getElementById('theme-toggle');
+  function isDarkActive() {
+    const attr = document.documentElement && document.documentElement.getAttribute ? document.documentElement.getAttribute('data-theme') : null;
+    if (attr === 'dark') return true;
+    if (attr === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function updateThemeButton() {
+    if (!themeBtn) return;
+    themeBtn.textContent = isDarkActive() ? '☀️ Hell' : '🌙 Dunkel';
+  }
+  const savedTheme = loadState('b440_theme', null);
+  if ((savedTheme === 'dark' || savedTheme === 'light') && document.documentElement && document.documentElement.setAttribute) {
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  }
+  updateThemeButton();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = isDarkActive() ? 'light' : 'dark';
+      if (document.documentElement && document.documentElement.setAttribute) {
+        document.documentElement.setAttribute('data-theme', next);
+      }
+      saveState('b440_theme', next);
+      updateThemeButton();
+    });
+  }
+
+  // ---------- INIT ----------
+  updateHeaderProgress();
+  switchTab('compass');
+  renderCompass('05', '');
+  renderCoach();
+  renderFlashcards();
+  setArenaMode('calc');
+  renderCalcTopic(true);
+  renderQuiz();
+  switchSim('kw');
+  updateSim1();
+  updateSim2();
+  updateSim3();
+})();
+</script>
+</body>
+</html>

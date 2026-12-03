@@ -1,0 +1,15 @@
+{
+  "name": "Lernplattform B 440 — Investitionsbewertung",
+  "short_name": "B 440 Lernen",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a5f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
